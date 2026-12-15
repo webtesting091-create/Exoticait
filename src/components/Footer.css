@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Footer.css — styles for Footer.jsx
+   Values are copied 1:1 from the original HTML footer.
+   Colours are CSS variables so they are easy to change in one place.
+   ========================================================================== */
+
+.exo-footer {
+  --exo-bg: #1c1c1c;
+  --exo-text: #b9bdb6;
+  --exo-muted: #9a9e97;
+  --exo-heading: #f5f6ef;
+  --exo-accent: #a9c97f;
+  --exo-green: #4a7324;
+  --exo-line: rgba(255, 255, 255, 0.1);
+
+  background: var(--exo-bg);
+  color: var(--exo-text);
+}
+
+/* Placeholder shown while data loads (prevents layout jump) */
+.exo-footer--loading {
+  min-height: 480px;
+}
+
+.exo-footer__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 88px clamp(20px, 4vw, 48px) 36px;
+}
+
+/* ---------- Top row ---------- */
+.exo-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 48px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--exo-line);
+}
+
+/* Brand column */
+.exo-footer__brand {
+  flex: 1 1 320px;
+  max-width: 420px;
+}
+
+.exo-footer__logo {
+  width: auto;
+  display: block; /* height comes from the admin (inline) */
+}
+
+.exo-footer__tagline {
+  margin: 22px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.exo-footer__badge {
+  margin: 18px 0 0;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 4px; /* width comes from the admin (inline) */
+}
+
+/* Presence column */
+.exo-footer__presence {
+  flex: 1 1 260px;
+  display: grid;
+  gap: 22px;
+}
+
+.exo-footer__presence .exo-footer__label {
+  margin: 0;
+}
+
+.exo-footer__place-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--exo-heading);
+}
+
+.exo-footer__place-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+/* Contact column */
+.exo-footer__contact {
+  flex: 1 1 260px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.exo-footer__contact-link {
+  font-size: 15px;
+  color: var(--exo-heading);
+}
+
+.exo-footer__cta {
+  margin-top: 10px;
+  justify-self: start;
+  background: var(--exo-green);
+  color: #ffffff;
+  padding: 13px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+/* ---------- Shared column label ---------- */
+.exo-footer__label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--exo-accent);
+}
+
+/* ---------- Link columns ---------- */
+.exo-footer__columns {
+  padding: 48px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 36px;
+  font-size: 14px;
+}
+
+.exo-footer__col {
+  display: grid;
+  gap: 11px;
+  align-content: start;
+}
+
+/* ---------- Bottom bar ---------- */
+.exo-footer__bottom {
+  padding-top: 28px;
+  border-top: 1px solid var(--exo-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--exo-muted);
+}
+
+.exo-footer__bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+/* ---------- Links (zero-specificity so your global CSS can override) ---------- */
+:where(.exo-footer a) {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+:where(.exo-footer a:hover) {
+  color: var(--exo-accent);
+}
+
+/* Keep the green button readable on hover */
+.exo-footer a.exo-footer__cta:hover {
+  color: #ffffff;
+}

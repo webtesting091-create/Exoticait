@@ -1,0 +1,221 @@
+
+/* =================================
+   GLOBAL PAGE CONTENT
+================================= */
+
+.dynamic-page {
+    width: 100%;
+    min-height: 70vh;
+    background: #FFFFFF;
+    color: #1C1C1C;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.page-container {
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding-left: clamp(20px, 4vw, 48px);
+    padding-right: clamp(20px, 4vw, 48px);
+}
+
+/* =================================
+   PAGE HEADER
+================================= */
+
+.page-header {
+    padding-top: 65px;
+    padding-bottom: 35px;
+}
+
+.page-header h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #1C1C1C;
+    margin: 0 0 20px;
+}
+
+.page-excerpt {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #555555;
+}
+
+/* =================================
+   FEATURED IMAGE
+================================= */
+
+.page-featured-image {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto 40px;
+    padding: 0 clamp(20px, 4vw, 48px);
+}
+
+.page-featured-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+/* =================================
+   WORDPRESS CONTENT
+================================= */
+
+.page-body {
+    padding-top: 15px;
+    padding-bottom: 80px;
+}
+
+.wordpress-content {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: #3A403A;
+}
+
+.wordpress-content h1,
+.wordpress-content h2,
+.wordpress-content h3,
+.wordpress-content h4,
+.wordpress-content h5,
+.wordpress-content h6 {
+    font-family: 'Manrope', sans-serif;
+    color: #1C1C1C;
+    line-height: 1.25;
+    font-weight: 700;
+    margin: 30px 0 15px;
+}
+
+.wordpress-content h2 {
+    font-size: clamp(26px, 3vw, 36px);
+}
+
+.wordpress-content h3 {
+    font-size: 24px;
+}
+
+.wordpress-content p {
+    margin: 0 0 20px;
+}
+
+.wordpress-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.wordpress-content a {
+    color: #4A7324;
+    text-decoration: underline;
+}
+
+.wordpress-content ul,
+.wordpress-content ol {
+    padding-left: 25px;
+    margin-bottom: 20px;
+}
+
+.wordpress-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+}
+
+.wordpress-content th,
+.wordpress-content td {
+    padding: 12px;
+    border: 1px solid #DDDDDD;
+}
+
+/* =================================
+   LOADER
+================================= */
+
+.page-loader {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.loader-spinner {
+    width: 38px;
+    height: 38px;
+    border: 3px solid #E1E7D8;
+    border-top-color: #4A7324;
+    border-radius: 50%;
+    animation: pageSpin .8s linear infinite;
+}
+
+@keyframes pageSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================
+   404
+================================= */
+
+.page-not-found {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.page-not-found h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 90px;
+    font-weight: 800;
+    color: #4A7324;
+    margin: 0;
+}
+
+.page-not-found h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.page-not-found p {
+    color: #666666;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 768px) {
+
+    .page-header {
+        padding-top: 40px;
+        padding-bottom: 25px;
+    }
+
+    .page-body {
+        padding-bottom: 50px;
+    }
+
+    .wordpress-content {
+        font-size: 15px;
+    }
+
+    .page-not-found h1 {
+        font-size: 65px;
+    }
+}
