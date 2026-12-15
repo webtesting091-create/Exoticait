@@ -154,7 +154,7 @@ function Hero({ d, built }) {
   const lines = list(d.title_lines).map(str);
   const lastLine = lines.length - 1;
   const film = d.video_url && on(d.video_alpha) ? d.video_url : DEFAULT_FILM;
-  const tw = list(d.typewriter_lines).map(str).filter(Boolean);
+  const tw = (list(d.typewriter_lines).length ? list(d.typewriter_lines) : [d.typewriter_text]).map(str).filter(Boolean);
   /* Letter-reveal timing: Operations 80, That 360, Run 480, Themselves 600 (same as Lovable) */
   let at = 80, prev = 0, first = true;
   const nextOffset = (len) => { if (!first) at += Math.max(120, prev * 28); first = false; prev = len; return at; };
@@ -186,7 +186,7 @@ function Hero({ d, built }) {
           </div>
           {d.note_1 && <p style={{ margin: '12px 0 0', fontSize: '13px', lineHeight: '1.5', color: '#4B524A' }}>{d.note_1}</p>}
           {d.note_2 && <p style={{ margin: '6px 0 0', fontSize: '13px', lineHeight: '1.5', color: '#4B524A' }}>{d.note_2}</p>}
-          <Extras o={d} known={['eyebrow', 'title_lines', 'typewriter', 'typewriter_prefix', 'typewriter_lines', 'text', 'primary_label', 'primary_url', 'secondary_label', 'secondary_url', 'note_1', 'note_2', 'video_url', 'video_alpha', 'image_url']} />
+          <Extras o={d} known={['eyebrow', 'title_lines', 'typewriter', 'typewriter_prefix', 'typewriter_text', 'typewriter_lines', 'text', 'primary_label', 'primary_url', 'secondary_label', 'secondary_url', 'note_1', 'note_2', 'video_url', 'video_alpha', 'image_url']} />
         </div>
         <div className="rise d2 hero-film-motion" style={{ position: 'relative', width: '100%', maxWidth: '620px', justifySelf: 'center' }}>
           <HeroFilm src={film} poster={d.image_url || undefined} />
