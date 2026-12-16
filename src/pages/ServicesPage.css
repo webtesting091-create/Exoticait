@@ -1,0 +1,490 @@
+/* ==========================================================================
+   Services page — all selectors are prefixed "exsp-" so they cannot clash
+   with the rest of the site. Tweak the variables below to re-theme.
+   ========================================================================== */
+
+.exsp {
+  --exsp-green-900: #3b5c1c;
+  --exsp-green-700: #4a7324;
+  --exsp-green-500: #6e9b3a;
+  --exsp-green-200: #c9d9b6;
+  --exsp-green-100: #d5e2c3;
+  --exsp-mint: #eef5e3;
+  --exsp-cream: #f7f6f1;
+  --exsp-ink: #1c1c1c;
+  --exsp-ink-soft: #3a403a;
+  --exsp-ink-muted: #2f352f;
+  --exsp-max: 1280px;
+  --exsp-gutter: clamp(20px, 4vw, 48px);
+  /* Height of your sticky site header. The hero slides underneath it. Set to 0px if your header is not overlaid. */
+  --exsp-header-h: 77px;
+
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--exsp-ink);
+  background: #fff;
+  width: 100%;
+  overflow-x: clip;
+}
+.exsp *,
+.exsp *::before,
+.exsp *::after {
+  box-sizing: border-box;
+}
+.exsp h1,
+.exsp h2,
+.exsp h3,
+.exsp p,
+.exsp ol {
+  margin: 0;
+  padding: 0;
+}
+.exsp a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- layout ---------- */
+.exsp-container {
+  max-width: var(--exsp-max);
+  margin: 0 auto;
+  padding: 72px var(--exsp-gutter);
+}
+.exsp-tone-white { background: #fff; }
+.exsp-tone-cream { background: var(--exsp-cream); }
+.exsp-tone-green { background: var(--exsp-mint); }
+
+.exsp-h2 {
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- hero ---------- */
+.exsp-hero {
+  position: relative;
+  background:
+    radial-gradient(60% 70% at 85% 20%, rgba(110, 155, 58, 0.16), transparent 70%),
+    radial-gradient(45% 55% at 5% 100%, rgba(255, 255, 255, 0.7), transparent 70%),
+    var(--exsp-mint);
+  margin-top: calc(var(--exsp-header-h) * -1);
+}
+.exsp-hero__inner {
+  padding-top: calc(var(--exsp-header-h) + 59px);
+  padding-bottom: 72px;
+}
+.exsp-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.exsp-eyebrow {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--exsp-green-700);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.exsp-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+.exsp-title {
+  margin-top: 16px !important;
+  font-size: clamp(38px, 4.8vw, 68px);
+  line-height: 1.03;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.exsp-lead {
+  margin-top: 28px !important;
+  max-width: 580px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--exsp-ink-soft);
+}
+.exsp-stage {
+  width: 100%;
+  max-width: 580px;
+  justify-self: end;
+}
+.exsp-panel {
+  background: #fff;
+  border: 1px solid var(--exsp-green-100);
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 24px 60px -30px rgba(40, 70, 20, 0.4);
+}
+.exsp-panel svg {
+  display: block;
+  height: auto;
+}
+
+/* ---------- rows (shared by services / why / work) ---------- */
+.exsp-rows {
+  margin-top: 28px;
+}
+.exsp-row {
+  position: relative;
+  display: grid;
+  align-items: start;
+  column-gap: 28px;
+  row-gap: 6px;
+}
+.exsp-row h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.exsp-row p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--exsp-ink-soft);
+}
+.exsp-ico {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--exsp-green-200);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--exsp-green-700);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.exsp-focus {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--exsp-green-700);
+}
+
+/* wide: icon | title | text */
+.exsp-rows--wide {
+  border-bottom: 1px solid var(--exsp-green-100);
+}
+.exsp-rows--wide .exsp-row {
+  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: center;
+  padding: 24px 12px;
+  border-top: 1px solid var(--exsp-green-100);
+}
+.exsp-rows--wide .exsp-row--link {
+  padding-right: 48px;
+  transition: background-color 0.25s ease;
+}
+.exsp-rows--wide .exsp-row--link::after {
+  content: "\2192";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: var(--exsp-green-700);
+  transition: transform 0.25s ease;
+}
+.exsp-row--link:hover,
+.exsp-row--link:focus-visible {
+  background: rgba(238, 245, 227, 0.8);
+}
+.exsp-row--link:hover .exsp-ico,
+.exsp-row--link:focus-visible .exsp-ico {
+  background: var(--exsp-green-700);
+  color: #fff;
+  border-color: var(--exsp-green-700);
+}
+.exsp-row--link:hover::after,
+.exsp-row--link:focus-visible::after {
+  transform: translate(4px, -50%);
+}
+.exsp-row--link:focus-visible {
+  outline: 3px solid var(--exsp-green-500);
+  outline-offset: -3px;
+}
+.exsp-tone-green .exsp-rows--wide,
+.exsp-tone-green .exsp-rows--wide .exsp-row {
+  border-color: rgba(74, 115, 36, 0.25);
+}
+
+/* two-column cards (Why us) */
+.exsp-rows--cols2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.exsp-rows--cols2 .exsp-row {
+  grid-template-columns: 1fr;
+  padding: 28px;
+  border: 1px solid var(--exsp-green-100);
+  border-radius: 6px;
+  background: #fbfcf8;
+}
+.exsp-rows--cols2 .exsp-ico {
+  margin-bottom: 10px;
+}
+
+/* steps */
+.exsp-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  list-style: none;
+}
+.exsp-steps li {
+  border-top: 3px solid var(--exsp-green-700);
+  padding-top: 18px;
+}
+.exsp-step-num {
+  display: block;
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--exsp-green-700);
+}
+.exsp-steps h3 {
+  margin-top: 14px !important;
+  font-size: 22px;
+  font-weight: 700;
+}
+.exsp-steps p {
+  margin-top: 8px !important;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--exsp-ink-soft);
+}
+
+/* ---------- call to action ---------- */
+.exsp-cta {
+  position: relative;
+  overflow: hidden;
+  background: var(--exsp-mint);
+  color: var(--exsp-ink);
+}
+.exsp-cta__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+}
+.exsp-cta__inner {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 120px) var(--exsp-gutter);
+  text-align: center;
+}
+.exsp-cta__title {
+  font-size: clamp(38px, 5.6vw, 84px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.exsp-cta__text {
+  margin: 26px auto 0 !important;
+  max-width: 660px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--exsp-ink-muted);
+}
+.exsp-cta__actions {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.exsp-cta__email {
+  margin-top: 24px !important;
+  font-size: 16px;
+  color: var(--exsp-ink-muted);
+}
+.exsp-cta__email a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- buttons ---------- */
+.exsp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 26px;
+  font: 700 15px/1 "Open Sans", system-ui, sans-serif;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.exsp-btn:focus-visible {
+  outline: 3px solid var(--exsp-green-500);
+  outline-offset: 3px;
+}
+.exsp-btn--primary {
+  background: var(--exsp-green-700);
+  color: #fff !important;
+}
+.exsp-btn--primary:hover {
+  background: var(--exsp-green-900);
+}
+.exsp-btn--ghost {
+  border-color: rgba(28, 28, 28, 0.3);
+  color: var(--exsp-ink);
+  font-weight: 600;
+}
+.exsp-btn--ghost:hover {
+  background: rgba(28, 28, 28, 0.06);
+}
+
+/* ---------- loading / error ---------- */
+.exsp-state {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 60vh;
+  padding: 140px var(--exsp-gutter) 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+.exsp-state__msg {
+  font-size: 18px;
+  margin-bottom: 8px !important;
+}
+.exsp-skel {
+  width: 100%;
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eef2e8 25%, #f8faf4 50%, #eef2e8 75%);
+  background-size: 200% 100%;
+  animation: exsp-shimmer 1.4s linear infinite;
+}
+.exsp-skel--title { height: 44px; width: 70%; }
+.exsp-skel--short { width: 45%; }
+@keyframes exsp-shimmer { to { background-position: -200% 0; } }
+
+/* ==========================================================================
+   Motion (only when the component sets data-motion="on")
+   ========================================================================== */
+
+@keyframes exsp-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+.exsp-rise { animation: exsp-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.exsp-d2 { animation-delay: 0.12s; }
+.exsp-d3 { animation-delay: 0.24s; }
+
+/* section headings + rows reveal on scroll */
+.exsp[data-motion="on"] .exsp-rv {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.exsp[data-motion="on"] .exsp-rv.is-in { opacity: 1; transform: none; }
+
+.exsp[data-motion="on"] .exsp-anim > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.55s ease, transform 0.55s ease, background-color 0.25s ease;
+  transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s;
+}
+.exsp[data-motion="on"] .exsp-anim.is-in > * { opacity: 1; transform: none; }
+
+/* icons draw themselves */
+.exsp[data-motion="on"] .exsp-anim .exsp-ico path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.exsp[data-motion="on"] .exsp-anim.is-in .exsp-ico path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s ease calc(var(--i, 0) * 70ms + 250ms);
+}
+
+/* hero diagram */
+.exsp-aspin { transform-origin: 260px 206px; animation: exsp-spin 40s linear infinite; }
+@keyframes exsp-spin { to { transform: rotate(360deg); } }
+
+.exsp-aw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: exsp-draw 0.9s ease forwards; }
+@keyframes exsp-draw { to { stroke-dashoffset: 0; } }
+
+.exsp-ap { stroke-dasharray: 6 94; opacity: 0; animation: exsp-travel 2.8s linear infinite both; }
+.exsp-ap-back { animation-name: exsp-travel-back; }
+@keyframes exsp-travel {
+  0%   { stroke-dashoffset: 0;    opacity: 0; }
+  4%   { opacity: 1; }
+  44%  { stroke-dashoffset: -100; opacity: 1; }
+  50%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes exsp-travel-back {
+  0%   { stroke-dashoffset: -100; opacity: 0; }
+  4%   { opacity: 1; }
+  44%  { stroke-dashoffset: 0;    opacity: 1; }
+  50%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.exsp-an { opacity: 0; transform-box: fill-box; transform-origin: center; animation: exsp-pop 0.6s ease forwards; }
+@keyframes exsp-pop {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.exsp-alit { animation: exsp-lit 2.8s ease-in-out infinite; }
+@keyframes exsp-lit {
+  0%, 10%   { stroke: #4a7324; fill: #f3f9ea; }
+  22%, 100% { stroke: #c9d9b6; fill: #ffffff; }
+}
+
+.exsp-flow { stroke-dasharray: 8 14; animation: exsp-flow 18s linear infinite; }
+@keyframes exsp-flow { to { stroke-dashoffset: -440; } }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1000px) {
+  .exsp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .exsp-hero__grid { grid-template-columns: 1fr; }
+  .exsp-stage { justify-self: center; }
+  .exsp-rows--cols2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .exsp-container { padding-top: 56px; padding-bottom: 56px; }
+  .exsp-hero__inner { padding-bottom: 56px; }
+  .exsp-rows--wide .exsp-row { grid-template-columns: 48px minmax(0, 1fr); padding: 20px 4px; }
+  .exsp-rows--wide .exsp-row--link { padding-right: 36px; }
+  .exsp-rows--wide .exsp-row p { grid-column: 2; }
+  .exsp-rows--wide .exsp-ico { grid-row: 1 / span 2; align-self: start; }
+  .exsp-rows--wide .exsp-row--link::after { right: 8px; }
+  .exsp-lead { font-size: 17px; }
+  .exsp-cta__actions .exsp-btn { width: 100%; }
+}
+@media (max-width: 560px) {
+  .exsp-steps { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Reduced motion: everything visible, nothing moves
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .exsp *,
+  .exsp *::before,
+  .exsp *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .exsp-aw { stroke-dashoffset: 0; }
+  .exsp-an { opacity: 1; }
+  .exsp-ap { opacity: 0; }
+}
