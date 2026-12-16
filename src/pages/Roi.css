@@ -1,0 +1,201 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Open+Sans:wght@400;500;600;700&display=swap");
+.ex .roi-calculator,
+.ex .roi-calculator :where(div, p, h3, label, input, select, span, strong, details, summary, a) { all: revert; box-sizing: border-box; }
+.ex .roi-calculator { font-family: "Open Sans", system-ui, sans-serif; line-height: normal; text-align: left; }
+.ex .roi-calculator h3 { font-family: "Manrope", sans-serif; }
+.ex .roi-calculator a { color: inherit; text-decoration: none; }
+.ex .roi-calculator {
+  --roi-bg: #eef5e3;
+  --roi-paper: #ffffff;
+  --roi-ink: #1c1c1c;
+  --roi-muted: #4b524a;
+  --roi-green: #4a7324;
+  --roi-border: #d5e2c3;
+  --roi-track: #c9dbb2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  border: 1px solid var(--roi-border);
+  border-radius: 4px;
+  overflow: hidden;
+  color: var(--roi-ink);
+  background: var(--roi-paper);
+}
+.ex .roi-calculator .roi-inputs,
+.ex .roi-calculator .roi-output {
+  padding: clamp(24px, 3vw, 40px);
+  min-width: 0;
+}
+.ex .roi-calculator .roi-output {
+  background: var(--roi-bg);
+}
+.ex .roi-calculator .roi-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 20px;
+}
+.ex .roi-calculator label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.ex .roi-calculator input[type="number"],
+.ex .roi-calculator select {
+  width: 100%;
+  min-width: 0;
+  background: var(--roi-paper);
+  border: 1px solid var(--roi-border);
+  border-radius: 3px;
+  padding: 12px;
+  font: inherit;
+  color: var(--roi-ink);
+}
+.ex .roi-calculator input:focus-visible,
+.ex .roi-calculator select:focus-visible,
+.ex .roi-calculator summary:focus-visible {
+  outline: 2px solid var(--roi-green);
+  outline-offset: 3px;
+}
+.ex .roi-calculator .roi-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--roi-muted);
+  margin: 24px 0;
+}
+.ex .roi-calculator .roi-tasks {
+  margin-bottom: 28px;
+}
+.ex .roi-calculator .roi-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--roi-border);
+  padding: 16px 0;
+}
+.ex .roi-calculator .roi-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+.ex .roi-calculator .roi-check input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--roi-green);
+}
+.ex .roi-calculator .roi-hours {
+  width: 95px;
+  flex: none;
+  font-size: 12px;
+}
+.ex .roi-calculator input:disabled {
+  opacity: 0.45;
+}
+.ex .roi-calculator .roi-output h3 {
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 12px 0 24px;
+}
+.ex .roi-calculator .roi-output p {
+  line-height: 1.65;
+}
+.ex .roi-calculator .roi-output .roi-range {
+  font-family: "Manrope", sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--roi-green);
+  margin: 0 0 20px;
+  overflow-wrap: anywhere;
+}
+.ex .roi-calculator .roi-currency {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--roi-green);
+  margin: 0;
+}
+.ex .roi-calculator .roi-bars {
+  display: grid;
+  gap: 20px;
+  margin: 28px 0;
+}
+.ex .roi-calculator .roi-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.ex .roi-calculator .roi-track {
+  height: 8px;
+  background: var(--roi-track);
+}
+.ex .roi-calculator .roi-bar {
+  height: 100%;
+  background: var(--roi-green);
+}
+.ex .roi-calculator .roi-bar-40 {
+  width: 40%;
+}
+.ex .roi-calculator .roi-bar-60 {
+  width: 60%;
+}
+.ex .roi-calculator .roi-bar-75 {
+  width: 75%;
+}
+.ex .roi-calculator details {
+  font-size: 14px;
+  line-height: 1.6;
+  border-top: 1px solid var(--roi-border);
+  padding-top: 20px;
+  margin: 24px 0;
+}
+.ex .roi-calculator summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.ex .roi-calculator .roi-formulas {
+  color: var(--roi-muted);
+}
+.ex .roi-calculator .roi-audit {
+  display: inline-flex;
+  justify-content: center;
+  text-align: center;
+  max-width: 100%;
+  padding: 16px 22px;
+  background: var(--roi-green);
+  color: var(--roi-paper);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 3px;
+}
+.ex .roi-calculator .roi-inputs,
+.ex .roi-calculator .roi-output {
+  padding: 24px;
+}
+.ex .roi-calculator {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+.ex .roi-calculator .roi-range,
+.ex .roi-calculator .roi-bar-label strong {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+.ex .roi-calculator {
+    transform: none !important;
+  }
+}
+.ex .roi-calculator .roi-audit { transition: transform .25s ease, background-color .25s ease; }
+@media (hover: hover) {
+.ex .roi-calculator .roi-audit:hover { transform: translateY(-2px); background: #3b5c1c; color: #fff; }
+}

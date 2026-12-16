@@ -1,490 +1,427 @@
-/* ==========================================================================
-   Services page — all selectors are prefixed "exsp-" so they cannot clash
-   with the rest of the site. Tweak the variables below to re-theme.
-   ========================================================================== */
+/* =====================================================================
+   ServicesPage.css  —  styles + animations for ServicesPage.jsx
+   Everything is scoped under .exsp. Brand tokens are CSS variables, so
+   you can re-theme from one place (override them on .exsp or a parent).
+   Motion: hero plays on load; sections reveal on scroll (JS adds .is-in);
+   the hero diagram animates via SVG classes. All of it is switched off
+   automatically for prefers-reduced-motion.
+   ===================================================================== */
 
 .exsp {
-  --exsp-green-900: #3b5c1c;
-  --exsp-green-700: #4a7324;
-  --exsp-green-500: #6e9b3a;
-  --exsp-green-200: #c9d9b6;
-  --exsp-green-100: #d5e2c3;
-  --exsp-mint: #eef5e3;
-  --exsp-cream: #f7f6f1;
-  --exsp-ink: #1c1c1c;
-  --exsp-ink-soft: #3a403a;
-  --exsp-ink-muted: #2f352f;
-  --exsp-max: 1280px;
-  --exsp-gutter: clamp(20px, 4vw, 48px);
-  /* Height of your sticky site header. The hero slides underneath it. Set to 0px if your header is not overlaid. */
-  --exsp-header-h: 77px;
+  --g-900: #1f2e12;
+  --g-700: #4a7324;
+  --g-600: #5c8a2d;
+  --g-500: #6e9b3a;
+  --g-200: #c9d9b6;
+  --g-100: #e4ecd8;
+  --g-50: #eef5e3;
+  --ink: #1c1c1c;
+  --muted: #5b6553;
+  --cream: #fbf8f0;
+  --radius: 16px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow: 0 10px 30px rgba(31, 46, 18, 0.1);
 
-  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--exsp-ink);
-  background: #fff;
-  width: 100%;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
   overflow-x: clip;
 }
-.exsp *,
-.exsp *::before,
-.exsp *::after {
-  box-sizing: border-box;
-}
-.exsp h1,
-.exsp h2,
-.exsp h3,
-.exsp p,
-.exsp ol {
+.exsp *, .exsp *::before, .exsp *::after { box-sizing: border-box; }
+.exsp h1, .exsp h2, .exsp h3 {
+  font-family: "Manrope", "Open Sans", system-ui, sans-serif;
   margin: 0;
-  padding: 0;
-}
-.exsp a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* ---------- layout ---------- */
-.exsp-container {
-  max-width: var(--exsp-max);
-  margin: 0 auto;
-  padding: 72px var(--exsp-gutter);
-}
-.exsp-tone-white { background: #fff; }
-.exsp-tone-cream { background: var(--exsp-cream); }
-.exsp-tone-green { background: var(--exsp-mint); }
-
-.exsp-h2 {
-  font-size: clamp(30px, 3.4vw, 46px);
-  line-height: 1.08;
-  font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.015em;
 }
+.exsp p { margin: 0; }
+.exsp a { color: inherit; }
 
-/* ---------- hero ---------- */
+.exsp-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------------------------------------------------------------------
+   Keyframes
+   --------------------------------------------------------------------- */
+@keyframes exsp-up      { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes exsp-pop     { from { opacity: 0; transform: translateY(28px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes exsp-bob     { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes exsp-drift   { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -24px) scale(1.08); } }
+@keyframes exsp-spin    { to { transform: rotate(360deg); } }
+@keyframes exsp-draw    { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes exsp-node-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes exsp-grow    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes exsp-ping    { 0% { box-shadow: 0 0 0 0 rgba(110, 155, 58, 0.55); } 100% { box-shadow: 0 0 0 16px rgba(110, 155, 58, 0); } }
+@keyframes exsp-flow    { to { stroke-dashoffset: -88; } }
+@keyframes exsp-glow    { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.28); } 50% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } }
+@keyframes exsp-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Pulse travelling along a spoke (dash of 10 on a path of length 100) */
+@keyframes exsp-pulse {
+  0%   { stroke-dashoffset: 10;   opacity: 1; }
+  28%  { stroke-dashoffset: -100; opacity: 1; }
+  29%  { stroke-dashoffset: -100; opacity: 0; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes exsp-pulse-back {
+  0%   { stroke-dashoffset: -100; opacity: 1; }
+  28%  { stroke-dashoffset: 10;   opacity: 1; }
+  29%  { stroke-dashoffset: 10;   opacity: 0; }
+  100% { stroke-dashoffset: 10;   opacity: 0; }
+}
+/* Node box lights up when the pulse reaches it */
+@keyframes exsp-lit {
+  0%, 18% { stroke: #c9d9b6; fill: #ffffff; }
+  30%     { stroke: #4a7324; fill: #eef5e3; }
+  48%, 100% { stroke: #c9d9b6; fill: #ffffff; }
+}
+
+/* ---------------------------------------------------------------------
+   Hero
+   --------------------------------------------------------------------- */
 .exsp-hero {
   position: relative;
+  padding: 72px 0 88px;
   background:
-    radial-gradient(60% 70% at 85% 20%, rgba(110, 155, 58, 0.16), transparent 70%),
-    radial-gradient(45% 55% at 5% 100%, rgba(255, 255, 255, 0.7), transparent 70%),
-    var(--exsp-mint);
-  margin-top: calc(var(--exsp-header-h) * -1);
+    radial-gradient(900px 420px at 85% -10%, var(--g-50), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f6faef 100%);
+  overflow: hidden;
+  isolation: isolate;
 }
-.exsp-hero__inner {
-  padding-top: calc(var(--exsp-header-h) + 59px);
-  padding-bottom: 72px;
+.exsp-hero::before,
+.exsp-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  animation: exsp-drift 14s ease-in-out infinite;
 }
-.exsp-hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
+.exsp-hero::before { width: 380px; height: 380px; top: -120px; right: 8%; background: rgba(110, 155, 58, 0.18); }
+.exsp-hero::after  { width: 300px; height: 300px; bottom: -120px; left: -60px; background: rgba(74, 115, 36, 0.12); animation-delay: -6s; animation-duration: 18s; }
+
+.exsp-hero__grid { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 960px) {
+  .exsp-hero__grid { grid-template-columns: 1.05fr 0.95fr; gap: 64px; }
 }
+
 .exsp-eyebrow {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--exsp-green-700);
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--g-700);
 }
 .exsp-eyebrow::before {
   content: "";
-  width: 28px;
+  width: 32px;
   height: 2px;
-  background: currentColor;
+  background: var(--g-500);
+  transform-origin: left;
+  animation: exsp-grow 0.9s var(--ease) 0.3s backwards;
 }
-.exsp-title {
-  margin-top: 16px !important;
-  font-size: clamp(38px, 4.8vw, 68px);
-  line-height: 1.03;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-.exsp-lead {
-  margin-top: 28px !important;
-  max-width: 580px;
-  font-size: 18px;
-  line-height: 1.65;
-  color: var(--exsp-ink-soft);
-}
-.exsp-stage {
-  width: 100%;
-  max-width: 580px;
-  justify-self: end;
-}
+.exsp-title { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 800; color: var(--ink); }
+.exsp-lead  { margin-top: 22px; max-width: 58ch; font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: var(--muted); }
+
+/* Hero load-in (fires on mount, no JS observer needed) */
+.exsp-rise { animation: exsp-up 0.85s var(--ease) both; }
+.exsp-d2   { animation-delay: 0.15s; }
+.exsp-d3   { animation-delay: 0.3s; }
+
+.exsp-stage { display: flex; justify-content: center; }
 .exsp-panel {
-  background: #fff;
-  border: 1px solid var(--exsp-green-100);
-  border-radius: 8px;
+  width: 100%;
+  max-width: 560px;
   padding: 14px;
-  box-shadow: 0 24px 60px -30px rgba(40, 70, 20, 0.4);
+  background: #fff;
+  border: 1px solid var(--g-100);
+  border-radius: 22px;
+  box-shadow: var(--shadow), 0 2px 0 rgba(255, 255, 255, 0.8) inset;
+  animation: exsp-bob 7s ease-in-out 1.2s infinite;
 }
-.exsp-panel svg {
-  display: block;
-  height: auto;
+.exsp-panel svg { display: block; height: auto; }
+
+/* ---- Hero diagram (SVG) ---- */
+.exsp-aspin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: exsp-spin 40s linear infinite;
+}
+/* wires draw themselves in */
+.exsp-aw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: exsp-draw 0.9s var(--ease) backwards;
+}
+/* travelling pulse; delay + duration are set inline per spoke */
+.exsp-ap {
+  stroke-dasharray: 10 90;
+  stroke-dashoffset: 10;
+  opacity: 0;
+  animation: exsp-pulse 3.2s linear infinite both;
+}
+.exsp-ap-back { animation-name: exsp-pulse-back; }
+/* nodes pop in; the box glows when a pulse lands */
+.exsp-an {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: exsp-node-in 0.6s var(--ease) backwards;
+}
+.exsp-alit { animation: exsp-lit 3.2s ease-in-out infinite; }
+
+/* ---------------------------------------------------------------------
+   Sections
+   --------------------------------------------------------------------- */
+.exsp-section { padding: 88px 0; }
+.exsp-tone-white { background: #fff; }
+.exsp-tone-cream { background: var(--cream); }
+.exsp-tone-green { background: var(--g-50); }
+
+.exsp-h2 {
+  position: relative;
+  margin-bottom: 44px;
+  padding-bottom: 18px;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 800;
+}
+.exsp-h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--g-500);
+  transform-origin: left;
 }
 
-/* ---------- rows (shared by services / why / work) ---------- */
-.exsp-rows {
-  margin-top: 28px;
+/* Card grids */
+.exsp-rows { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.exsp-rows--wide  { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.exsp-rows--cols2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+@media (min-width: 900px) {
+  .exsp-rows--cols2 { grid-template-columns: repeat(2, 1fr); }
 }
+
 .exsp-row {
   position: relative;
-  display: grid;
-  align-items: start;
-  column-gap: 28px;
-  row-gap: 6px;
-}
-.exsp-row h3 {
-  font-size: 20px;
-  line-height: 1.25;
-  font-weight: 700;
-}
-.exsp-row p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--exsp-ink-soft);
-}
-.exsp-ico {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--exsp-green-200);
-  border-radius: 4px;
+  display: block;
+  padding: 28px;
   background: #fff;
-  color: var(--exsp-green-700);
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  border: 1px solid var(--g-100);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
 }
+.exsp-row:hover,
+.exsp-row:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--g-500);
+  box-shadow: var(--shadow);
+}
+.exsp-row:focus-visible { outline: 3px solid rgba(110, 155, 58, 0.5); outline-offset: 3px; }
+.exsp-row h3 { margin: 18px 0 8px; font-size: 1.18rem; font-weight: 800; }
+.exsp-row p  { color: var(--muted); font-size: 0.98rem; }
+
+/* Clickable service cards get an arrow that slides in */
+.exsp-row--link h3::after {
+  content: "\2192";
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--g-500);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.exsp-row--link:hover h3::after,
+.exsp-row--link:focus-visible h3::after { opacity: 1; transform: none; }
+
+/* Icon tile */
+.exsp-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--g-50);
+  color: var(--g-700);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.exsp-ico svg { width: 26px; height: 26px; }
+.exsp-ico path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.exsp-row:hover .exsp-ico { background: var(--g-700); color: #fff; transform: rotate(-6deg) scale(1.06); }
+.exsp-tone-green .exsp-ico { background: var(--g-50); }
+
+/* Steps */
+.exsp-steps { counter-reset: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.exsp-steps > li { position: relative; padding: 4px 8px 0 0; }
+.exsp-step-num {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--g-700);
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.exsp-steps h3 { margin: 18px 0 8px; font-size: 1.18rem; font-weight: 800; }
+.exsp-steps p  { color: var(--muted); }
+/* connector line between steps (desktop only) */
+@media (min-width: 900px) {
+  .exsp-steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: 58px;
+    right: 12px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--g-500), var(--g-200));
+    transform-origin: left;
+  }
+}
+
+/* Selected work */
 .exsp-focus {
   display: block;
-  margin-top: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--g-200);
   font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--exsp-green-700);
-}
-
-/* wide: icon | title | text */
-.exsp-rows--wide {
-  border-bottom: 1px solid var(--exsp-green-100);
-}
-.exsp-rows--wide .exsp-row {
-  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.6fr);
-  align-items: center;
-  padding: 24px 12px;
-  border-top: 1px solid var(--exsp-green-100);
-}
-.exsp-rows--wide .exsp-row--link {
-  padding-right: 48px;
-  transition: background-color 0.25s ease;
-}
-.exsp-rows--wide .exsp-row--link::after {
-  content: "\2192";
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 20px;
-  color: var(--exsp-green-700);
-  transition: transform 0.25s ease;
-}
-.exsp-row--link:hover,
-.exsp-row--link:focus-visible {
-  background: rgba(238, 245, 227, 0.8);
-}
-.exsp-row--link:hover .exsp-ico,
-.exsp-row--link:focus-visible .exsp-ico {
-  background: var(--exsp-green-700);
-  color: #fff;
-  border-color: var(--exsp-green-700);
-}
-.exsp-row--link:hover::after,
-.exsp-row--link:focus-visible::after {
-  transform: translate(4px, -50%);
-}
-.exsp-row--link:focus-visible {
-  outline: 3px solid var(--exsp-green-500);
-  outline-offset: -3px;
-}
-.exsp-tone-green .exsp-rows--wide,
-.exsp-tone-green .exsp-rows--wide .exsp-row {
-  border-color: rgba(74, 115, 36, 0.25);
-}
-
-/* two-column cards (Why us) */
-.exsp-rows--cols2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.exsp-rows--cols2 .exsp-row {
-  grid-template-columns: 1fr;
-  padding: 28px;
-  border: 1px solid var(--exsp-green-100);
-  border-radius: 6px;
-  background: #fbfcf8;
-}
-.exsp-rows--cols2 .exsp-ico {
-  margin-bottom: 10px;
-}
-
-/* steps */
-.exsp-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
-  list-style: none;
-}
-.exsp-steps li {
-  border-top: 3px solid var(--exsp-green-700);
-  padding-top: 18px;
-}
-.exsp-step-num {
-  display: block;
-  font-size: 52px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--exsp-green-700);
-}
-.exsp-steps h3 {
-  margin-top: 14px !important;
-  font-size: 22px;
   font-weight: 700;
-}
-.exsp-steps p {
-  margin-top: 8px !important;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--exsp-ink-soft);
+  font-size: 0.86rem;
+  color: var(--g-700);
 }
 
-/* ---------- call to action ---------- */
+/* ---------------------------------------------------------------------
+   Scroll reveal  (hidden states ONLY apply when JS set data-motion="on",
+   so the page is fully visible without JS or with reduced motion)
+   --------------------------------------------------------------------- */
+.exsp[data-motion="on"] .exsp-rv:not(.is-in),
+.exsp[data-motion="on"] .exsp-anim:not(.is-in) > * { opacity: 0; }
+
+.exsp .exsp-rv.is-in { animation: exsp-up 0.8s var(--ease) backwards; }
+.exsp .exsp-anim.is-in > * {
+  animation: exsp-pop 0.75s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* heading underline draws in */
+.exsp[data-motion="on"] .exsp-h2:not(.is-in)::after { transform: scaleX(0); }
+.exsp .exsp-h2.is-in::after { animation: exsp-grow 0.8s var(--ease) 0.35s backwards; }
+
+/* icon strokes draw in after their card appears */
+.exsp .exsp-anim.is-in .exsp-ico path {
+  animation: exsp-draw 1.1s ease backwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 350ms);
+}
+/* steps: number rings ping once, connector lines grow */
+.exsp .exsp-anim.is-in .exsp-step-num {
+  animation: exsp-ping 1.1s ease-out backwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 400ms);
+}
+@media (min-width: 900px) {
+  .exsp .exsp-anim.is-in.exsp-steps > li::after {
+    animation: exsp-grow 0.7s var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * 180ms + 500ms);
+  }
+  .exsp[data-motion="on"] .exsp-anim:not(.is-in).exsp-steps > li::after { transform: scaleX(0); }
+}
+
+/* ---------------------------------------------------------------------
+   Call to action
+   --------------------------------------------------------------------- */
 .exsp-cta {
   position: relative;
-  overflow: hidden;
-  background: var(--exsp-mint);
-  color: var(--exsp-ink);
-}
-.exsp-cta__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.5;
-}
-.exsp-cta__inner {
-  position: relative;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: clamp(72px, 9vw, 120px) var(--exsp-gutter);
+  padding: 104px 24px;
   text-align: center;
+  color: #fff;
+  background: radial-gradient(800px 360px at 50% 0%, #34501c, transparent 70%), var(--g-900);
+  overflow: hidden;
+  isolation: isolate;
 }
-.exsp-cta__title {
-  font-size: clamp(38px, 5.6vw, 84px);
-  line-height: 0.98;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-.exsp-cta__text {
-  margin: 26px auto 0 !important;
-  max-width: 660px;
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--exsp-ink-muted);
-}
-.exsp-cta__actions {
-  margin-top: 36px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-}
-.exsp-cta__email {
-  margin-top: 24px !important;
-  font-size: 16px;
-  color: var(--exsp-ink-muted);
-}
-.exsp-cta__email a:hover {
-  text-decoration: underline;
-}
+.exsp-cta__bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.exsp-flow { stroke-dasharray: 8 14; animation: exsp-flow 3.2s linear infinite; }
+.exsp-flow + .exsp-flow { animation-duration: 5s; animation-direction: reverse; }
 
-/* ---------- buttons ---------- */
+.exsp-cta__inner { max-width: 760px; margin: 0 auto; }
+.exsp-cta__title { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 800; }
+.exsp-cta__text  { margin-top: 18px; font-size: 1.1rem; color: rgba(255, 255, 255, 0.82); }
+.exsp-cta__actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 34px; }
+.exsp-cta__email { margin-top: 24px; }
+.exsp-cta__email a { color: var(--g-200); text-underline-offset: 4px; transition: color 0.2s; }
+.exsp-cta__email a:hover { color: #fff; }
+
+/* ---------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------- */
 .exsp-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 18px 26px;
-  font: 700 15px/1 "Open Sans", system-ui, sans-serif;
-  border-radius: 3px;
-  border: 1px solid transparent;
+  padding: 14px 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), background 0.25s, color 0.25s, border-color 0.25s;
 }
-.exsp-btn:focus-visible {
-  outline: 3px solid var(--exsp-green-500);
-  outline-offset: 3px;
+.exsp-btn:hover { transform: translateY(-2px); }
+.exsp-btn:focus-visible { outline: 3px solid rgba(110, 155, 58, 0.6); outline-offset: 3px; }
+/* light sweep on hover */
+.exsp-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
 }
-.exsp-btn--primary {
-  background: var(--exsp-green-700);
-  color: #fff !important;
-}
-.exsp-btn--primary:hover {
-  background: var(--exsp-green-900);
-}
-.exsp-btn--ghost {
-  border-color: rgba(28, 28, 28, 0.3);
-  color: var(--exsp-ink);
-  font-weight: 600;
-}
-.exsp-btn--ghost:hover {
-  background: rgba(28, 28, 28, 0.06);
-}
+.exsp-btn:hover::after { transform: translateX(120%); transition: transform 0.7s var(--ease); }
 
-/* ---------- loading / error ---------- */
-.exsp-state {
-  max-width: 720px;
-  margin: 0 auto;
-  min-height: 60vh;
-  padding: 140px var(--exsp-gutter) 80px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: flex-start;
-}
-.exsp-state__msg {
-  font-size: 18px;
-  margin-bottom: 8px !important;
-}
+.exsp-btn--primary { background: var(--g-700); color: #fff; }
+.exsp-btn--primary:hover { background: var(--g-600); }
+.exsp-btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+.exsp-btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+.exsp-cta .exsp-btn--primary { background: #fff; color: var(--g-700); animation: exsp-glow 2.6s ease-in-out infinite; }
+.exsp-cta .exsp-btn--primary:hover { background: var(--g-50); }
+
+/* ---------------------------------------------------------------------
+   Loading + error states
+   --------------------------------------------------------------------- */
+.exsp-state { max-width: 720px; margin: 0 auto; padding: 120px 24px; text-align: center; }
+.exsp-state__msg { margin-bottom: 20px; font-size: 1.1rem; color: var(--muted); }
 .exsp-skel {
-  width: 100%;
-  height: 16px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #eef2e8 25%, #f8faf4 50%, #eef2e8 75%);
+  height: 18px;
+  margin: 14px 0;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--g-50) 25%, #f9fcf4 50%, var(--g-50) 75%);
   background-size: 200% 100%;
-  animation: exsp-shimmer 1.4s linear infinite;
+  animation: exsp-shimmer 1.6s linear infinite;
 }
-.exsp-skel--title { height: 44px; width: 70%; }
-.exsp-skel--short { width: 45%; }
-@keyframes exsp-shimmer { to { background-position: -200% 0; } }
+.exsp-skel--title { height: 40px; width: 70%; margin-left: auto; margin-right: auto; }
+.exsp-skel--short { width: 55%; margin-left: auto; margin-right: auto; }
 
-/* ==========================================================================
-   Motion (only when the component sets data-motion="on")
-   ========================================================================== */
-
-@keyframes exsp-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: none; }
-}
-.exsp-rise { animation: exsp-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.exsp-d2 { animation-delay: 0.12s; }
-.exsp-d3 { animation-delay: 0.24s; }
-
-/* section headings + rows reveal on scroll */
-.exsp[data-motion="on"] .exsp-rv {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.exsp[data-motion="on"] .exsp-rv.is-in { opacity: 1; transform: none; }
-
-.exsp[data-motion="on"] .exsp-anim > * {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.55s ease, transform 0.55s ease, background-color 0.25s ease;
-  transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s;
-}
-.exsp[data-motion="on"] .exsp-anim.is-in > * { opacity: 1; transform: none; }
-
-/* icons draw themselves */
-.exsp[data-motion="on"] .exsp-anim .exsp-ico path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-.exsp[data-motion="on"] .exsp-anim.is-in .exsp-ico path {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.9s ease calc(var(--i, 0) * 70ms + 250ms);
-}
-
-/* hero diagram */
-.exsp-aspin { transform-origin: 260px 206px; animation: exsp-spin 40s linear infinite; }
-@keyframes exsp-spin { to { transform: rotate(360deg); } }
-
-.exsp-aw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: exsp-draw 0.9s ease forwards; }
-@keyframes exsp-draw { to { stroke-dashoffset: 0; } }
-
-.exsp-ap { stroke-dasharray: 6 94; opacity: 0; animation: exsp-travel 2.8s linear infinite both; }
-.exsp-ap-back { animation-name: exsp-travel-back; }
-@keyframes exsp-travel {
-  0%   { stroke-dashoffset: 0;    opacity: 0; }
-  4%   { opacity: 1; }
-  44%  { stroke-dashoffset: -100; opacity: 1; }
-  50%, 100% { stroke-dashoffset: -100; opacity: 0; }
-}
-@keyframes exsp-travel-back {
-  0%   { stroke-dashoffset: -100; opacity: 0; }
-  4%   { opacity: 1; }
-  44%  { stroke-dashoffset: 0;    opacity: 1; }
-  50%, 100% { stroke-dashoffset: 0; opacity: 0; }
-}
-
-.exsp-an { opacity: 0; transform-box: fill-box; transform-origin: center; animation: exsp-pop 0.6s ease forwards; }
-@keyframes exsp-pop {
-  from { opacity: 0; transform: scale(0.94); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-.exsp-alit { animation: exsp-lit 2.8s ease-in-out infinite; }
-@keyframes exsp-lit {
-  0%, 10%   { stroke: #4a7324; fill: #f3f9ea; }
-  22%, 100% { stroke: #c9d9b6; fill: #ffffff; }
-}
-
-.exsp-flow { stroke-dasharray: 8 14; animation: exsp-flow 18s linear infinite; }
-@keyframes exsp-flow { to { stroke-dashoffset: -440; } }
-
-/* ==========================================================================
-   Responsive
-   ========================================================================== */
-
-@media (max-width: 1000px) {
-  .exsp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 900px) {
-  .exsp-hero__grid { grid-template-columns: 1fr; }
-  .exsp-stage { justify-self: center; }
-  .exsp-rows--cols2 { grid-template-columns: 1fr; }
-}
-@media (max-width: 760px) {
-  .exsp-container { padding-top: 56px; padding-bottom: 56px; }
-  .exsp-hero__inner { padding-bottom: 56px; }
-  .exsp-rows--wide .exsp-row { grid-template-columns: 48px minmax(0, 1fr); padding: 20px 4px; }
-  .exsp-rows--wide .exsp-row--link { padding-right: 36px; }
-  .exsp-rows--wide .exsp-row p { grid-column: 2; }
-  .exsp-rows--wide .exsp-ico { grid-row: 1 / span 2; align-self: start; }
-  .exsp-rows--wide .exsp-row--link::after { right: 8px; }
-  .exsp-lead { font-size: 17px; }
-  .exsp-cta__actions .exsp-btn { width: 100%; }
-}
-@media (max-width: 560px) {
-  .exsp-steps { grid-template-columns: 1fr; }
-}
-
-/* ==========================================================================
-   Reduced motion: everything visible, nothing moves
-   ========================================================================== */
+/* ---------------------------------------------------------------------
+   Reduced motion: no animation anywhere; everything stays visible
+   --------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .exsp *,
-  .exsp *::before,
-  .exsp *::after {
+  .exsp *, .exsp *::before, .exsp *::after {
     animation: none !important;
     transition: none !important;
   }
-  .exsp-aw { stroke-dashoffset: 0; }
-  .exsp-an { opacity: 1; }
-  .exsp-ap { opacity: 0; }
+  .exsp .exsp-ap { opacity: 0; }
 }
