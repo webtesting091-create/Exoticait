@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { WP_BASE_URL } from "../services/api";
 import "./ServicesPage.css";
 
 /* ---- Icons (keys must match includes in the plugin icon list) ---- */
@@ -60,7 +61,7 @@ function HeroDiagram({ centerLines = [], nodes = [], label }) {
   const n = nodes.length;
   if (!n) return null;
 
-  const cycle = Math.max(n * 0.4, 1.2);
+  const cycle = Math.max(n * 0.4, 1.2);  
   const points = nodes.map((text, i) => {
     const a = (-90 + (i * 360) / n) * (Math.PI / 180);
     return { text, x: Math.round(CX + RX * Math.cos(a)), y: Math.round(CY + RY * Math.sin(a)) };
@@ -169,7 +170,7 @@ function useServicesPage(endpoint, initialData) {
 }
 
 /* ---- Page ---- */
-const DEFAULT_ENDPOINT = "/wp-json/exotica/v1/services-page";
+const DEFAULT_ENDPOINT = `${WP_BASE_URL}/exotica/v1/services-page`;
 
 /* ---------- small helpers ---------- */
 
