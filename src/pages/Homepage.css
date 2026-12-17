@@ -2014,6 +2014,15 @@
   animation: adraw 1.3s ease both;
   animation-delay: calc(var(--i) * 110ms + 0.2s);
 }
+
+
+.exo-footer__badge {
+    background: transparent !important;
+    max-width: 80px !important;
+}
+
+
+
 @media (hover: hover) {
   .ex .art-row:hover {
     background: #f2f7ea;
