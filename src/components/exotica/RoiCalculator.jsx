@@ -11,7 +11,7 @@ const formatCurrency = (amount, currency) =>
 export function RoiCalculator({ industry }) {
   const [hours, setHours] = useState(presetHours[industry] || presetHours.Other);
   const [hourlyCost, setHourlyCost] = useState(35);
-  const [currency, setCurrency] = useState("CAD");
+  const [currency, setCurrency] = useState("USD");
   const weeklyHours = Number.isFinite(hours) ? Math.max(0, hours) : 0;
   const hourlyRate = Number.isFinite(hourlyCost) ? Math.max(0, hourlyCost) : 0;
   const annualCost = weeklyHours * hourlyRate * 52;

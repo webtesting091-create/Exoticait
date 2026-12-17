@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { HOME_API } from '../services/api';
+import { HOME_API, WP_BASE_URL } from '../services/api';
 import './Homepage.css';
 import { HeroNetwork, HeroFilm, HeroWord, WorkflowMotion, useSiteMotion } from './HomepageMotion';
 
@@ -85,6 +85,47 @@ function useHomeData() {
     return () => c.abort();
   }, []);
   return { data, error };
+}
+
+function useLatestBlogPosts() {
+  const [posts, setPosts] = useState([]);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${WP_BASE_URL}/wp/v2/posts?per_page=3&_embed`, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json' },
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const result = await response.json();
+        if (!Array.isArray(result)) throw new Error('The posts API returned invalid data.');
+        return result;
+      })
+      .then((result) => {
+        const plainText = (html) => new DOMParser().parseFromString(str(html), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+        setPosts(result.map((post) => {
+          const terms = (post._embedded?.['wp:term'] || []).flat();
+          const category = terms.find((term) => term.taxonomy === 'category')?.name;
+          const image = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
+          return {
+            title: plainText(post.title?.rendered),
+            text: plainText(post.excerpt?.rendered),
+            url: post.link,
+            date: post.date ? new Date(post.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '',
+            category: category || '',
+            image_url: image || '',
+          };
+        }));
+      })
+      .catch((fetchError) => {
+        if (fetchError.name === 'AbortError') return;
+        console.error('[Homepage] failed to load blog posts:', fetchError);
+        setError(fetchError);
+      });
+    return () => controller.abort();
+  }, []);
+  return { posts, error };
 }
 
 /* ---------------- typewriter (Lovable LeakTypewriter, lines + prefix WP se) ---------------- */
@@ -551,7 +592,7 @@ function useTween(target) {
 
 function Roi({ d }) {
   const inds = list(d.industries);
-  const currencies = list(d.currencies).length ? list(d.currencies).map(str) : ['CAD', 'USD'];
+  const currencies = [...new Set(['USD', ...list(d.currencies).map(str).filter(Boolean)])];
   const tasksFor = (i) => list((inds[i] && inds[i].tasks) || d.default_tasks).map((t) => ({ label: str(t.label), on: true, hours: Math.max(0, Number(t.hours) || 0) }));
   const [ii, setIi] = useState(0);
   const [cur, setCur] = useState(currencies[0]);
@@ -689,6 +730,64 @@ function Contact({ d }) {
   );
 }
 
+
+
+
+
+
+
+/* Blog / latest articles section */
+function Blog({ d }) {
+  const items = list(d.items);
+  if (!items.length && !d.title) return null;
+  return (
+    <section id={d.anchor || 'blog'} style={{ background: '#F7F6F1' }}>
+      <div style={wrap()}>
+        <div className="rv" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '24px 48px', marginBottom: '48px' }}>
+          <div style={{ maxWidth: '720px' }}>
+            <Eyebrow>{d.eyebrow}</Eyebrow>
+            <h2 style={{ ...H2, color: '#1C1C1C' }}>{d.title}</h2>
+            {d.text && <p style={LEAD}>{d.text}</p>}
+          </div>
+          {d.link_label && <A className="navl" href={d.link_url} style={{ color: G, fontWeight: '700', fontSize: '15px' }}>{d.link_label} →</A>}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '24px' }}>
+          {items.map((p, i) => (
+            <article key={i} className="row rv" style={{ background: '#FFFFFF', border: '1px solid #E1E7D8', borderRadius: '4px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+              {p.image_url && (
+                <A href={p.url}>
+                  <img src={p.image_url} alt="" loading="lazy" style={{ display: 'block', width: '100%', height: '210px', objectFit: 'cover' }} />
+                </A>
+              )}
+              <div style={{ padding: '26px', display: 'flex', flexDirection: 'column', flex: '1' }}>
+                <p style={{ margin: '0 0 10px', fontSize: '12px', fontWeight: '700', letterSpacing: '.12em', textTransform: 'uppercase', color: G }}>
+                  {[p.category, p.date].filter(Boolean).join(' · ')}
+                </p>
+                <h3 className="disp rt" style={{ margin: '0', fontSize: '22px', lineHeight: '1.25', fontWeight: '700', letterSpacing: '-0.02em', color: '#1C1C1C', transition: 'color .3s ease' }}>
+                  {p.url ? <A href={p.url} style={{ color: 'inherit' }}>{p.title}</A> : p.title}
+                </h3>
+                {p.text && <p style={{ margin: '12px 0 0', fontSize: '15px', lineHeight: '1.6', color: '#4B524A' }}>{p.text}</p>}
+                {p.url && <A className="navl" href={p.url} style={{ marginTop: 'auto', paddingTop: '18px', color: G, fontWeight: '700', fontSize: '15px' }}>{p.link_label || d.read_label || 'Read more'} →</A>}
+                <Extras o={p} known={['title', 'text', 'image_url', 'url', 'category', 'date', 'link_label']} />
+              </div>
+            </article>
+          ))}
+        </div>
+        {!items.length && d.empty_text && (
+          <p role="status" style={{ margin: '24px 0 0', color: '#4B524A', fontSize: '15px', lineHeight: '1.6' }}>
+            {d.empty_text}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+
+
+
+
+
 /* Simple fallback for sections without a dedicated design (new sections created in WP) */
 function Generic({ d }) {
   return (
@@ -742,12 +841,15 @@ function FloatingAudit({ href, label }) {
 const REGISTRY = {
   hero: Hero, problems: Problems, services: Services, ai_in_action: AiAction, system: System,
   work: Work, clients: Clients, process: Process, why: Why, roi: Roi, faq: Faq, contact: Contact,
+  blog: Blog,
 };
 const RESERVED = ['seo', 'sections_order'];
+const BLOG_SECTION_KEYS = new Set(['blog', 'blogs', 'articles', 'latest_articles', 'insights']);
 
 /* ---------------- page ---------------- */
 export default function Home() {
   const { data, error } = useHomeData();
+  const { posts: blogPosts, error: blogError } = useLatestBlogPosts();
   useSiteMotion(data); // scroll reveals, heading word-reveal, progress bar, pointer glow/tilt
 
   useEffect(() => {
@@ -776,10 +878,29 @@ export default function Home() {
 
   /* sections_order decides which sections render and in what order. Sections not listed are hidden. */
   const keys = Array.isArray(data.sections_order) ? data.sections_order : Object.keys(data).filter((k) => !RESERVED.includes(k));
-  const shown = new Set(keys);
+  const uniqueKeys = [...new Set(keys)];
+  const configuredBlogKey = uniqueKeys.find((key) => BLOG_SECTION_KEYS.has(key.toLowerCase()));
+  const orderedKeys = configuredBlogKey
+    ? uniqueKeys.filter((key) => !BLOG_SECTION_KEYS.has(key.toLowerCase()) || key === configuredBlogKey)
+    : [...uniqueKeys];
+  if (!configuredBlogKey) {
+    const contactIndex = orderedKeys.indexOf('contact');
+    orderedKeys.splice(contactIndex === -1 ? orderedKeys.length : contactIndex, 0, 'blog');
+  }
+  const shown = new Set(orderedKeys);
   const hero = data.hero || {};
-  const nodes = keys.map((key) => {
-    const d = data[key];
+  const blogData = {
+    eyebrow: 'Insights',
+    title: 'Ideas worth putting into action',
+    text: 'Practical perspectives on AI, automation, and the systems that help businesses grow.',
+    ...data.blog,
+    items: list(data.blog?.items).length ? data.blog.items : blogPosts,
+    empty_text: blogError
+      ? 'Articles are temporarily unavailable. Please check back soon.'
+      : 'New articles are on the way. Check back soon.',
+  };
+  const nodes = orderedKeys.map((key) => {
+    const d = key === 'blog' ? blogData : data[key];
     if (!d || typeof d !== 'object') return null;
     if (key === 'built_with') return shown.has('hero') && data.hero ? null : <div key={key}><BuiltWith d={d} /></div>; // rendered inside the hero
     if (key === 'services' && shown.has('problems') && data.problems) return null; // rendered inside the problems section

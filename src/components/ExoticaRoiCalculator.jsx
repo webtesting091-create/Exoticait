@@ -32,7 +32,7 @@ Likely yearly figure: ${result.likely.toFixed(2)} ${currency}`;
 const tasks = ["Re-keying data between systems", "Chasing paperwork and approvals", "Matching invoices and payments", "Following up leads and enquiries"];
 export function RoiCalculator({ industry: lockedIndustry }) {
   const [industry, setIndustry] = useState(lockedIndustry ?? "Construction");
-  const [currency, setCurrency] = useState("CAD");
+  const [currency, setCurrency] = useState("USD");
   const [hours, setHours] = useState([...presetHours[lockedIndustry ?? "Construction"]]);
   const [checked, setChecked] = useState([true, true, true, true]);
   const [cost, setCost] = useState(35), [leaks, setLeaks] = useState(0), [leakCost, setLeakCost] = useState(0), [budget, setBudget] = useState(0);
