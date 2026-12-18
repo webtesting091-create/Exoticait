@@ -238,36 +238,185 @@ function Hero({ d, built }) {
   );
 }
 
-/* "What we do" rows (Lovable also-build block) */
-function AlsoBuild({ d, marginTop }) {
-  const rows = list(d.items);
+
+
+
+
+
+
+
+
+
+// ─── homepage.jsx me paste karo: `const REGISTRY = {` se THEEK PEHLE ───
+// (useState already import hai, naya import nahi chahiye)
+
+/* Default content = what the screenshot shows. Items 2–6 are placeholder copy: edit freely.
+   If the WP API returns data.what_we_do_2, that overrides these defaults. */
+const WWD2_DEFAULTS = {
+  eyebrow: "What we do",
+  title: "Six capabilities. One team accountable for the outcome.",
+  intro:
+    "Strategy, design, engineering and automation under one roof, so nothing gets lost between vendors.",
+  labels: { build: "What we build", problem: "The problem it solves", value: "The value" },
+  items: [
+    {
+      title: "Intelligent Automation",
+      kicker: "Workflows",
+      build: "End-to-end workflows that move data between your CRM, inbox, payments and documents, without anyone copying and pasting.",
+      problem: "Teams losing hours to re-keying data, chasing follow-ups and stitching tools together by hand.",
+      value: "Faster turnaround, fewer errors, and people freed up for human work.",
+      tags: ["n8n", "Make.com", "Zapier", "Airtable", "Webhooks & APIs"],
+      icon_path: "M20 8a8 8 0 0 0-15 1 M4 16a8 8 0 0 0 15-1 M20 3v5h-5 M4 21v-5h5",
+    },
+    {
+      title: "AI Agents & Assistants",
+      kicker: "Agents",
+      build: "Agents that answer, decide what comes next and act inside your systems.",
+      problem: "Repetitive questions and approvals that wait on a person to read, decide and click.",
+      value: "Instant responses, consistent decisions, and people only where judgement is needed.",
+      tags: ["LangGraph", "LangChain", "Claude", "OpenAI", "MCP"],
+      icon_path: "M8 3h8v4H8z M3 17h6v4H3z M15 17h6v4h-6z M12 7v5 M6 17v-5h12v5",
+    },
+    {
+      title: "Custom Software & Platforms",
+      kicker: "Software",
+      build: "Portals, dashboards and internal platforms built where no off-the-shelf product fits.",
+      problem: "Workarounds and spreadsheets that stop scaling as the business grows.",
+      value: "One system shaped around how you actually work and compete.",
+      tags: ["Python", "Node.js", "React", "Flutter"],
+      icon_path: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16",
+    },
+    {
+      title: "Web & Mobile Experiences",
+      kicker: "Experiences",
+      build: "Websites and apps that turn interest into enquiries and customers.",
+      problem: "Slow, dated sites and apps that lose visitors before they get in touch.",
+      value: "Faster pages, clearer journeys and every enquiry landing in your CRM.",
+      tags: ["WordPress", "Shopify", "Next.js", "Flutter"],
+      icon_path: "M3 4h18v13H3z M8 21h8 M12 17v4",
+    },
+    {
+      title: "CRM & Revenue Systems",
+      kicker: "Revenue",
+      build: "CRM setup, pipelines and reporting that connect marketing, sales and billing.",
+      problem: "Leads, deals and invoices living in separate tools with no shared view.",
+      value: "A clear picture of pipeline and cash, with follow-up that happens on time.",
+      tags: ["HubSpot", "Salesforce", "Zoho", "Pipedrive"],
+      icon_path: "M4 20V4 M4 20h17 M8 16v-5 M12 16V8 M16 16v-7",
+    },
+    {
+      title: "Search & Growth Marketing",
+      kicker: "Growth",
+      build: "Search, content and campaigns that make you visible in search engines and AI answers.",
+      problem: "Good services that customers never find, or can't tell apart from competitors.",
+      value: "More qualified enquiries from people already looking for what you do.",
+      tags: ["SEO", "AEO", "GEO", "Google Ads"],
+      icon_path: "M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14 M16 16l5 5",
+    },
+  ],
+};
+
+function WhatWeDo2({ d: apiData }) {
+  const d = { ...WWD2_DEFAULTS, ...(apiData || {}) };
+  const labels = { ...WWD2_DEFAULTS.labels, ...(d.labels || {}) };
+  const items = Array.isArray(d.items) && d.items.length ? d.items : WWD2_DEFAULTS.items;
+  const [active, setActive] = useState(0);
+  const cur = items[active] || items[0];
+  const pad = (n) => String(n + 1).padStart(2, "0");
+
+  const onKey = (e, i) => {
+    let n = null;
+    if (e.key === "ArrowDown") n = (i + 1) % items.length;
+    if (e.key === "ArrowUp") n = (i - 1 + items.length) % items.length;
+    if (n !== null) {
+      e.preventDefault();
+      setActive(n);
+      document.getElementById(`wwd2-tab-${n}`)?.focus();
+    }
+  };
+
   return (
-    <div className="also-build rv" style={marginTop ? { marginTop } : undefined}>
-      <h3 className="disp" style={{ margin: '0', fontSize: 'clamp(28px, 3.2vw, 44px)', lineHeight: '1.05', fontWeight: '800', letterSpacing: '-0.035em', color: '#1C1C1C' }}>{d.title}</h3>
-      <div style={{ marginTop: '20px', borderBottom: '1px solid #E1E7D8' }}>
-        {rows.map((it, i) => (
-          <div key={i} className="also-build-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 260px) minmax(0, 1fr)', gap: '6px 32px', padding: '20px 0', borderTop: '1px solid #E1E7D8' }}>
-            <h4 className="disp also-build-name" style={{ margin: '0', fontSize: '18px', fontWeight: '700', letterSpacing: '-0.01em', color: '#1C1C1C' }}>
-              {it.image_url && <img src={it.image_url} alt="" loading="lazy" style={{ width: '48px', height: '48px', flex: 'none', objectFit: 'contain' }} />}
-              {it.icon_path && <Ico d={it.icon_path} />}
-              <span>{it.url ? <A className="navl" href={it.url} style={{ color: 'inherit' }}>{it.title}</A> : it.title}</span>
-            </h4>
-            <div className="also-build-detail">
-              <p style={{ margin: '0', fontSize: '16px', lineHeight: '1.6', color: '#4B524A' }}>{it.text}</p>
-              {it.example && <p className="also-build-example">{d.example_label || 'Example:'} {it.example}</p>}
-              {list(it.tags).length > 0 && <div className="also-build-tags">{list(it.tags).map((t, k) => <span key={k}>{t}</span>)}</div>}
-            </div>
-            <span className="also-build-arrow" aria-hidden="true">→</span>
+    <section className="wwd2" id="what-we-do-2" aria-labelledby="wwd2-title">
+      <div className="wwd2__inner">
+        <header className="wwd2__head">
+          <div>
+            <p className="wwd2__eyebrow">{d.eyebrow}</p>
+            <h2 className="wwd2__title" id="wwd2-title">{d.title}</h2>
           </div>
-        ))}
+          <p className="wwd2__intro">{d.intro}</p>
+        </header>
+
+        <div className="wwd2__body">
+          <div className="wwd2__list" role="tablist" aria-orientation="vertical">
+            {items.map((it, i) => (
+              <button
+                key={i}
+                id={`wwd2-tab-${i}`}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                aria-controls="wwd2-panel"
+                tabIndex={i === active ? 0 : -1}
+                className={"wwd2__tab" + (i === active ? " is-active" : "")}
+                onClick={() => setActive(i)}
+                onMouseEnter={() => setActive(i)}
+                onKeyDown={(e) => onKey(e, i)}
+              >
+                <span className="wwd2__num" aria-hidden="true">{pad(i)}</span>
+                <span className="wwd2__ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={it.icon_path} />
+                  </svg>
+                </span>
+                <span className="wwd2__name">{it.title}</span>
+                <span className="wwd2__arrow" aria-hidden="true">→</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="wwd2__panel" id="wwd2-panel" role="tabpanel" aria-labelledby={`wwd2-tab-${active}`}>
+            <svg className="wwd2__rings" viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="150" cy="50" r="30" />
+              <circle cx="150" cy="50" r="55" />
+              <circle cx="150" cy="50" r="80" />
+              <circle cx="150" cy="50" r="105" />
+            </svg>
+
+            <span className="wwd2__badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d={cur.icon_path} />
+              </svg>
+            </span>
+            <p className="wwd2__kicker">{pad(active)} · {cur.kicker}</p>
+            <h3 className="wwd2__ptitle">{cur.title}</h3>
+
+            <dl className="wwd2__facts">
+              <div><dt>{labels.build}</dt><dd>{cur.build}</dd></div>
+              <div><dt>{labels.problem}</dt><dd>{cur.problem}</dd></div>
+              <div><dt>{labels.value}</dt><dd>{cur.value}</dd></div>
+            </dl>
+
+            {Array.isArray(cur.tags) && cur.tags.length > 0 && (
+              <ul className="wwd2__tags">
+                {cur.tags.map((t, k) => <li key={k}>{t}</li>)}
+              </ul>
+            )}
+          </div>
+        </div>
       </div>
-      {d.cta_label && <p style={{ margin: '24px 0 0', fontSize: '16px', lineHeight: '1.6', color: '#4B524A' }}><A className="navl" href={d.cta_url} style={{ color: G, fontWeight: '700' }}>{d.cta_label}</A></p>}
-    </div>
+    </section>
   );
 }
 
-/* Six problems, plus "What we do" inside the same section (as on Lovable) */
-function Problems({ d, also }) {
+
+
+
+
+
+
+
+
+function Problems({ d }) {
   return (
     <section id="services" style={{ background: '#FFFFFF' }}>
       <Anchor id={d.anchor} orig="services" />
@@ -305,18 +454,6 @@ function Problems({ d, also }) {
             );
           })}
         </div>
-        {also && <AlsoBuild d={also} marginTop="48px" />}
-      </div>
-    </section>
-  );
-}
-
-/* Standalone section used only when "services" is visible and "problems" is hidden */
-function Services({ d }) {
-  return (
-    <section id={d.anchor || 'services'} style={{ background: '#FFFFFF' }}>
-      <div style={wrap('clamp(64px, 8vw, 110px) clamp(20px, 4vw, 48px)')}>
-        <AlsoBuild d={d} />
       </div>
     </section>
   );
@@ -839,9 +976,10 @@ function FloatingAudit({ href, label }) {
 }
 
 const REGISTRY = {
-  hero: Hero, problems: Problems, services: Services, ai_in_action: AiAction, system: System,
+  hero: Hero, problems: Problems, ai_in_action: AiAction, system: System,
   work: Work, clients: Clients, process: Process, why: Why, roi: Roi, faq: Faq, contact: Contact,
   blog: Blog,
+  what_we_do_2: WhatWeDo2,
 };
 const RESERVED = ['seo', 'sections_order'];
 const BLOG_SECTION_KEYS = new Set(['blog', 'blogs', 'articles', 'latest_articles', 'insights']);
@@ -902,10 +1040,10 @@ export default function Home() {
   const nodes = orderedKeys.map((key) => {
     const d = key === 'blog' ? blogData : data[key];
     if (!d || typeof d !== 'object') return null;
+    if (key === 'services') return null;
     if (key === 'built_with') return shown.has('hero') && data.hero ? null : <div key={key}><BuiltWith d={d} /></div>; // rendered inside the hero
-    if (key === 'services' && shown.has('problems') && data.problems) return null; // rendered inside the problems section
     if (key === 'hero') return <Hero key={key} d={d} built={shown.has('built_with') ? data.built_with : null} />;
-    if (key === 'problems') return <Problems key={key} d={d} also={shown.has('services') ? data.services : null} />;
+    if (key === 'problems') return <Problems key={key} d={d} />;
     const C = REGISTRY[key] || Generic;
     return <C key={key} d={d} />;
   });
