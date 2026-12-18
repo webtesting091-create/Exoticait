@@ -117,3 +117,61 @@ img.exo-footer__badge {
   .trust__stat { border-left: 0; }
   .trust__stat:nth-child(n+2) { border-top: 1px solid #E8E6DC; }
 }
+
+
+
+
+/* Testimonials — append to Homepage.css. Every selector starts with .tm */
+.tm { background: #FFFFFF; color: #1C1C1C; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px); }
+.tm *, .tm *::before, .tm *::after { box-sizing: border-box; }
+.tm__inner { max-width: 1280px; margin: 0 auto; }
+
+.tm__eyebrow { margin: 0 0 22px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #4A7324; }
+.tm__mark { display: block; fill: #C9DBB2; margin: 0 0 18px; }
+
+.tm__slide { margin: 0; animation: tm-in .5s cubic-bezier(.2, .7, .2, 1) both; }
+.tm__quote { margin: 0; max-width: 1000px; font-size: clamp(26px, 3.5vw, 46px); line-height: 1.2; font-weight: 800; letter-spacing: -0.025em; color: #1C1C1C; }
+
+.tm__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 40px; padding-top: 26px; border-top: 1px solid #E1E7D8; }
+.tm__who { display: flex; align-items: center; gap: 16px; }
+.tm__avatar { width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; }
+.tm__avatar--letter { display: grid; place-items: center; background: #EEF5E3; color: #4A7324; font-size: 15px; font-weight: 800; }
+.tm__name { display: block; font-size: 15px; font-weight: 700; color: #1C1C1C; }
+.tm__sub { display: block; margin-top: 3px; font-size: 13px; color: #5B625A; }
+
+.tm__dots { display: flex; gap: 14px; }
+.tm__dot { width: 28px; height: 14px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
+.tm__dot::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: #D9E4C6; transition: background .3s ease; }
+.tm__dot:hover::after { background: #B9CF9A; }
+.tm__dot.is-on::after { background: #6E9B3A; }
+.tm__dot:focus-visible { outline: 2px solid #4A7324; outline-offset: 2px; }
+
+@keyframes tm-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tm__slide { animation: none; } .tm__dot::after { transition: none; } }
+@media (max-width: 640px) { .tm__foot { margin-top: 28px; } }
+
+
+
+
+
+/* Build CTA band — append to Homepage.css. Every selector starts with .bcta */
+.bcta { --bcta-bg: #3C2F6B; --bcta-accent: #00C37A; background: var(--bcta-bg); color: #fff; padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 48px); }
+.bcta *, .bcta *::before, .bcta *::after { box-sizing: border-box; }
+.bcta__inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 48px; }
+.bcta__copy { flex: 1 1 420px; max-width: 660px; }
+
+.bcta__title { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.bcta__text { margin: 22px 0 0; max-width: 520px; font-size: 16px; line-height: 1.75; color: #C9C3E0; }
+
+.bcta__checks { margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.bcta__checks li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #B7B0D6; }
+.bcta__checks svg { flex: none; color: var(--bcta-accent); }
+
+.bcta__btn { display: inline-flex; align-items: center; gap: 10px; flex: none; padding: 17px 30px; border-radius: 999px; background: var(--bcta-accent); color: #0B1F17; font-size: 16px; font-weight: 600; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+.bcta__btn:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 10px 28px rgba(0, 195, 122, .35); }
+.bcta__btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .bcta__btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .bcta__btn { transition: none; } }
