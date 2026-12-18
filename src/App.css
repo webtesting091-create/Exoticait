@@ -164,7 +164,7 @@ img.exo-footer__badge {
 .bcta__title { margin: 0 auto; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
 .bcta__text { margin: 22px auto 0; max-width: 520px; font-size: 16px; line-height: 1.75; color: #ffffff; }
 
-.bcta__checks { margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.bcta__checks { margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 8px; justify-content: center; }
 .bcta__checks li {     background: #4a73244d;
     padding: 10px;
     border-radius: 5px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #ffffff; }
