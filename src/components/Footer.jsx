@@ -27,7 +27,14 @@ function useFooterData(endpoint) {
 
   useEffect(() => {
     const ctrl = new AbortController();
-    fetch(resolveEndpoint(endpoint), { signal: ctrl.signal, headers: { Accept: 'application/json' } })
+    const url = new URL(resolveEndpoint(endpoint), window.location.origin);
+    url.searchParams.set('_', Date.now().toString());
+
+    fetch(url, {
+      signal: ctrl.signal,
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    })
       .then((r) => {
         if (!r.ok) throw new Error('Footer request failed: ' + r.status);
         return r.json();
