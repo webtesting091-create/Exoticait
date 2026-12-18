@@ -87,10 +87,10 @@ img.exo-footer__badge {
 /* Trust / stats band — append to Homepage.css. Every selector starts with .trust */
 .trust { background: #fff; color: #1C1C1C; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px); }
 .trust *, .trust *::before, .trust *::after { box-sizing: border-box; }
-.trust__inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+.trust__inner { max-width: 1200px; margin: 0 auto; text-align: center; padding: 0 24px; }
 
 .trust__eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #4A7324; }
-.trust__title { margin: 0 auto; max-width: 560px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.04em; }
+.trust__title { margin: 0 auto; max-width: 780px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.04em; }
 
 /* stats row: 4 cells, hairline dividers, top and bottom rules */
 .trust__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 56px 0 0; border-top: 1px solid #E8E6DC; border-bottom: 1px solid #E8E6DC; text-align: left; }
@@ -155,16 +155,16 @@ img.exo-footer__badge {
 
 
 /* Build CTA band — append to Homepage.css. Every selector starts with .bcta */
-.bcta { --bcta-bg: #4a7324; --bcta-accent: #000000; background: var(--bcta-bg); color: #fff; padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 48px); }
+.bcta { --bcta-bg: #000; --bcta-accent: #4a7324; background: var(--bcta-bg); color: #fff; padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 48px); }
 .bcta *, .bcta *::before, .bcta *::after { box-sizing: border-box; }
-.bcta__inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 48px; }
-.bcta__copy { flex: 1 1 420px; max-width: 660px; }
+.bcta__inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 0;}
+.bcta__copy { flex: 1 1 420px; max-width: 840px; }
 
 .bcta__title { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-.bcta__text { margin: 22px 0 0; max-width: 520px; font-size: 16px; line-height: 1.75; color: #C9C3E0; }
+.bcta__text { margin: 22px 0 0; max-width: 520px; font-size: 16px; line-height: 1.75; color: #ffffff; }
 
 .bcta__checks { margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; }
-.bcta__checks li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #B7B0D6; }
+.bcta__checks li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #ffffff; }
 .bcta__checks svg { flex: none; color: var(--bcta-accent); }
 
 .bcta__btn { display: inline-flex; align-items: center; gap: 10px; flex: none; padding: 17px 30px; border-radius: 999px; background: var(--bcta-accent); color: #0B1F17; font-size: 16px; font-weight: 600; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
