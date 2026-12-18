@@ -81,3 +81,39 @@ img.exo-footer__badge {
 }
 
 
+
+
+
+/* Trust / stats band — append to Homepage.css. Every selector starts with .trust */
+.trust { background: #fff; color: #1C1C1C; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px); }
+.trust *, .trust *::before, .trust *::after { box-sizing: border-box; }
+.trust__inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+
+.trust__eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #4A7324; }
+.trust__title { margin: 0 auto; max-width: 560px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.04em; }
+
+/* stats row: 4 cells, hairline dividers, top and bottom rules */
+.trust__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 56px 0 0; border-top: 1px solid #E8E6DC; border-bottom: 1px solid #E8E6DC; text-align: left; }
+.trust__stat { margin: 0; padding: 36px 20px 32px; border-left: 1px solid #E8E6DC; display: flex; flex-direction: column; }
+.trust__stat:first-child { border-left: 0; }
+.trust__value { margin: 0; font-size: clamp(44px, 5vw, 64px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.trust__label { margin: 12px 0 0; font-size: 13px; line-height: 1.4; color: #4B524A; }
+
+/* platforms row */
+.trust__logos { margin-top: 44px; }
+.trust__logos-label { margin: 0 0 26px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5B625A; }
+.trust__logo-row { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 48px; }
+.trust__logo { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: #6B6F6A; }
+.trust__logo img { display: block; height: 28px; width: auto; max-width: 150px; object-fit: contain; filter: grayscale(1); opacity: .75; }
+
+@media (max-width: 760px) {
+  .trust__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust__stat:nth-child(odd) { border-left: 0; }
+  .trust__stat:nth-child(n+3) { border-top: 1px solid #E8E6DC; }
+  .trust__logo-row { gap: 14px 32px; }
+}
+@media (max-width: 380px) {
+  .trust__stats { grid-template-columns: 1fr; }
+  .trust__stat { border-left: 0; }
+  .trust__stat:nth-child(n+2) { border-top: 1px solid #E8E6DC; }
+}

@@ -1028,6 +1028,121 @@
 .system-active .system-arrow:nth-of-type(6) path {
   animation: system-draw 350ms ease 1650ms backwards;
 }
+.trust {
+  background: #F7F6F1;
+  color: #1C1C1C;
+}
+.trust__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 104px) clamp(20px, 4vw, 48px);
+}
+.trust__eyebrow {
+  margin: 0 0 16px;
+  color: #4A7324;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.trust__title {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+  text-align: center;
+}
+.trust__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 48px;
+  border-top: 1px solid #D9DED2;
+  border-bottom: 1px solid #D9DED2;
+}
+.trust__stat {
+  padding: 28px 20px;
+  text-align: center;
+}
+.trust__stat:not(:last-child) {
+  border-right: 1px solid #D9DED2;
+}
+.trust__value {
+  margin: 0;
+  color: #4A7324;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.trust__label {
+  margin: 10px 0 0;
+  color: #4B524A;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.trust__logos {
+  margin-top: 42px;
+}
+.trust__logos-label {
+  margin: 0;
+  color: #697067;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.trust__logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 44px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trust__logo {
+  color: #586052;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+.trust__logo img {
+  display: block;
+  width: auto;
+  max-width: 150px;
+  height: auto;
+  max-height: 34px;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  .trust__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trust__stat:nth-child(2n) {
+    border-right: 0;
+  }
+  .trust__stat:not(:nth-last-child(-n + 2)) {
+    border-bottom: 1px solid #D9DED2;
+  }
+}
+@media (max-width: 480px) {
+  .trust__stats {
+    grid-template-columns: 1fr;
+  }
+  .trust__stat:not(:last-child) {
+    border-right: 0;
+    border-bottom: 1px solid #D9DED2;
+  }
+  .trust__logo-row {
+    gap: 18px 28px;
+  }
+}
 @media (max-width: 700px) {
   .worked-example-grid {
     grid-template-columns: minmax(0, 1fr);

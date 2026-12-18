@@ -925,6 +925,108 @@ function Blog({ d }) {
 
 
 
+const TRUST_DEFAULTS = {
+  eyebrow: 'Trusted by businesses that want to grow',
+  title: 'Small team feel. Enterprise-grade delivery.',
+  stats: [
+    { value: '5.0', label: 'Verified client rating' },
+    { value: '1000+', label: 'Projects delivered' },
+    { value: '8+', label: 'Years building software' },
+    { value: '20+', label: 'Countries with active clients' },
+  ],
+  logos_label: "Platforms we've designed and built",
+  logos: ['Mint Tenant', 'MyListIQ', 'D&W Estate', 'Investmentor', '[Client logo]', '[Partner logo]'].map((name) => ({ name, image_url: '' })),
+};
+
+function StatCounter({ value }) {
+  const text = str(value);
+  const match = text.match(/^(-?[\d,]+(?:\.\d+)?)(.*)$/);
+  const isNumeric = Boolean(match);
+  const target = match ? Number(match[1].replace(/,/g, '')) : 0;
+  const decimals = match && match[1].includes('.') ? match[1].split('.')[1].length : 0;
+  const suffix = match ? match[2] : '';
+  const ref = useRef(null);
+  const prefersReducedMotion = typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [count, setCount] = useState(() => (
+    match && prefersReducedMotion ? target : 0
+  ));
+
+  useEffect(() => {
+    if (!isNumeric || prefersReducedMotion || typeof window === 'undefined') return undefined;
+    let frame = 0;
+    let startedAt;
+    const animate = (now) => {
+      if (startedAt === undefined) startedAt = now;
+      const progress = Math.min((now - startedAt) / 1400, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      setCount(target * eased);
+      if (progress < 1) frame = requestAnimationFrame(animate);
+    };
+    const start = () => { frame = requestAnimationFrame(animate); };
+    const node = ref.current;
+    if (!node || !('IntersectionObserver' in window)) {
+      start();
+      return () => cancelAnimationFrame(frame);
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      start();
+    }, { threshold: 0.35 });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [text, target, isNumeric, prefersReducedMotion]);
+
+  if (!match) return text;
+  const displayed = count >= target
+    ? text
+    : `${decimals ? count.toFixed(decimals) : Math.floor(count)}${suffix}`;
+  return <span ref={ref} aria-label={text}>{displayed}</span>;
+}
+
+function TrustStats({ d: apiData }) {
+  const d = { ...TRUST_DEFAULTS, ...(apiData || {}) };
+  const stats = list(d.stats);
+  const logos = list(d.logos);
+  return (
+    <section id={d.anchor || 'trust'} className="trust" aria-labelledby="trust-title">
+      <div className="trust__inner">
+        {d.eyebrow && <p className="trust__eyebrow">{d.eyebrow}</p>}
+        {d.title && <h2 className="trust__title disp" id="trust-title">{d.title}</h2>}
+        {stats.length > 0 && (
+          <div className="trust__stats">
+            {stats.map((s, i) => (
+              <div className="trust__stat" key={i}>
+                <p className="trust__value disp"><StatCounter value={s.value} /></p>
+                <p className="trust__label">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        {logos.length > 0 && (
+          <div className="trust__logos">
+            {d.logos_label && <p className="trust__logos-label">{d.logos_label}</p>}
+            <ul className="trust__logo-row">
+              {logos.map((l, i) => (
+                <li key={i} className="trust__logo disp">
+                  {l.image_url ? <img src={l.image_url} alt={str(l.name)} loading="lazy" /> : l.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+
 /* Simple fallback for sections without a dedicated design (new sections created in WP) */
 function Generic({ d }) {
   return (
@@ -980,6 +1082,7 @@ const REGISTRY = {
   work: Work, clients: Clients, process: Process, why: Why, roi: Roi, faq: Faq, contact: Contact,
   blog: Blog,
   what_we_do_2: WhatWeDo2,
+  trust_stats: TrustStats,
 };
 const RESERVED = ['seo', 'sections_order'];
 const BLOG_SECTION_KEYS = new Set(['blog', 'blogs', 'articles', 'latest_articles', 'insights']);
@@ -1025,6 +1128,12 @@ export default function Home() {
     const contactIndex = orderedKeys.indexOf('contact');
     orderedKeys.splice(contactIndex === -1 ? orderedKeys.length : contactIndex, 0, 'blog');
   }
+  const processIndex = orderedKeys.indexOf('process');
+  if (processIndex !== -1) {
+    const trustIndex = orderedKeys.indexOf('trust_stats');
+    if (trustIndex !== -1) orderedKeys.splice(trustIndex, 1);
+    orderedKeys.splice(orderedKeys.indexOf('process') + 1, 0, 'trust_stats');
+  }
   const shown = new Set(orderedKeys);
   const hero = data.hero || {};
   const blogData = {
@@ -1038,7 +1147,7 @@ export default function Home() {
       : 'New articles are on the way. Check back soon.',
   };
   const nodes = orderedKeys.map((key) => {
-    const d = key === 'blog' ? blogData : data[key];
+    const d = key === 'blog' ? blogData : key === 'trust_stats' ? (data.trust_stats || {}) : data[key];
     if (!d || typeof d !== 'object') return null;
     if (key === 'services') return null;
     if (key === 'built_with') return shown.has('hero') && data.hero ? null : <div key={key}><BuiltWith d={d} /></div>; // rendered inside the hero
