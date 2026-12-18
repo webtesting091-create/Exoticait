@@ -96,7 +96,7 @@ img.exo-footer__badge {
 .trust__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 56px 0 0; border-top: 1px solid #E8E6DC; border-bottom: 1px solid #E8E6DC; text-align: left; }
 .trust__stat { margin: 0; padding: 36px 20px 32px; border-left: 1px solid #E8E6DC; display: flex; flex-direction: column; }
 .trust__stat:first-child { border-left: 0; }
-.trust__value { margin: 0; font-size: clamp(44px, 5vw, 64px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.trust__value { margin: 0; font-size: clamp(44px, 5vw, 64px); color: #1C1C1C; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
 .trust__label { margin: 12px 0 0; font-size: 13px; line-height: 1.4; color: #4B524A; }
 
 /* platforms row */
@@ -124,7 +124,7 @@ img.exo-footer__badge {
 /* Testimonials — append to Homepage.css. Every selector starts with .tm */
 .tm { background: #FFFFFF; color: #1C1C1C; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px); }
 .tm *, .tm *::before, .tm *::after { box-sizing: border-box; }
-.tm__inner { max-width: 1280px; margin: 0 auto; }
+.tm__inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; text-align: center; }
 
 .tm__eyebrow { margin: 0 0 22px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #4A7324; }
 .tm__mark { display: block; fill: #C9DBB2; margin: 0 0 18px; }
@@ -157,14 +157,17 @@ img.exo-footer__badge {
 /* Build CTA band — append to Homepage.css. Every selector starts with .bcta */
 .bcta { --bcta-bg: #000; --bcta-accent: #4a7324; background: var(--bcta-bg); color: #fff; padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 48px); }
 .bcta *, .bcta *::before, .bcta *::after { box-sizing: border-box; }
-.bcta__inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 0;}
-.bcta__copy { flex: 1 1 420px; max-width: 840px; }
+.bcta__inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 0; flex-direction: column}
+.bcta__copy { max-width: 980px;
+    text-align: center; flex: unset; }
 
-.bcta__title { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-.bcta__text { margin: 22px 0 0; max-width: 520px; font-size: 16px; line-height: 1.75; color: #ffffff; }
+.bcta__title { margin: 0 auto; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.bcta__text { margin: 22px auto 0; max-width: 520px; font-size: 16px; line-height: 1.75; color: #ffffff; }
 
-.bcta__checks { margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; }
-.bcta__checks li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #ffffff; }
+.bcta__checks { margin: 24px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.bcta__checks li {     background: #4a73244d;
+    padding: 10px;
+    border-radius: 5px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #ffffff; }
 .bcta__checks svg { flex: none; color: var(--bcta-accent); }
 
 .bcta__btn { display: inline-flex; align-items: center; gap: 10px; flex: none; padding: 17px 30px; border-radius: 999px; background: var(--bcta-accent); color: #0B1F17; font-size: 16px; font-weight: 600; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
@@ -175,3 +178,45 @@ img.exo-footer__badge {
   .bcta__btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .bcta__btn { transition: none; } }
+
+
+
+.ex-logo img {
+    height: 65px !important;
+    max-width: 100%;
+}
+
+header.ex-header.is-scrolled .ex-logo img {
+    height: 55px !important;
+}
+
+.wwd2__inner {
+    max-width: 1230px;
+}
+
+blockquote.tm__quote.disp {
+    text-align: left;
+}
+
+p.tm__eyebrow {
+    text-align: left;
+}
+.wwd2__name {
+    font-size: 28px;
+}
+.wwd2__ptitle {
+    font-size: 34px;
+}
+.wwd2__facts dt {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+.wwd2__facts dd {
+    font-size: 15px;
+}
+.wwd2__kicker {
+    font-size: 14px;
+}
+.wwd2__tags li {
+    font-size: 14px;
+}
