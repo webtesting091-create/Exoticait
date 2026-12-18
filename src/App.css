@@ -155,7 +155,7 @@ img.exo-footer__badge {
 
 
 /* Build CTA band — append to Homepage.css. Every selector starts with .bcta */
-.bcta { --bcta-bg: #3C2F6B; --bcta-accent: #00C37A; background: var(--bcta-bg); color: #fff; padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 48px); }
+.bcta { --bcta-bg: #4a7324; --bcta-accent: #000000; background: var(--bcta-bg); color: #fff; padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 48px); }
 .bcta *, .bcta *::before, .bcta *::after { box-sizing: border-box; }
 .bcta__inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 48px; }
 .bcta__copy { flex: 1 1 420px; max-width: 660px; }
