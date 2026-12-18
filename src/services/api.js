@@ -16,10 +16,16 @@ export const PAGES_API =
 const HOME_PAGE_SLUG = "home";
 
 export const getHeaderData = async () => {
-  const response = await fetch(HEADER_API);
+  const url = new URL(HEADER_API);
+  url.searchParams.set("_", Date.now().toString());
+
+  const response = await fetch(url, {
+    cache: "no-store",
+    headers: { Accept: "application/json" },
+  });
 
   if (!response.ok) {
-    throw new Error("Header API request failed");
+    throw new Error(`Header API request failed: ${response.status}`);
   }
 
   return response.json();

@@ -40,7 +40,8 @@ const Header = () => {
 
   if (loading || !headerData) return null;
 
-  const { site, logo, menu = [], ctas = [], style = {} } = headerData;
+  const { site, logo, menu = [], ctas: ctaData, style = {} } = headerData;
+  const ctas = Array.isArray(ctaData) ? ctaData : ctaData ? [ctaData] : [];
 
   // API style variables
   const headerStyles = {
