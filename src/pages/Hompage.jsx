@@ -362,7 +362,8 @@ function WhatWeDo2({ d: apiData }) {
                 tabIndex={i === active ? 0 : -1}
                 className={"wwd2__tab" + (i === active ? " is-active" : "")}
                 onClick={() => setActive(i)}
-                onMouseEnter={() => setActive(i)}
+                onPointerEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
                 onKeyDown={(e) => onKey(e, i)}
               >
                 <span className="wwd2__num" aria-hidden="true">{pad(i)}</span>
