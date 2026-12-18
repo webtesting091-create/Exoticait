@@ -66,7 +66,9 @@ function useHomeData() {
   const [error, setError] = useState(null);
   useEffect(() => {
     const c = new AbortController();
-    fetch(API_URL, { signal: c.signal, headers: { Accept: 'application/json' } })
+    const requestUrl = new URL(API_URL, window.location.href);
+    requestUrl.searchParams.set('_', Date.now().toString());
+    fetch(requestUrl, { signal: c.signal, cache: 'no-store', headers: { Accept: 'application/json' } })
       .then(async (r) => {
         const text = await r.text();
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -92,8 +94,9 @@ function useLatestBlogPosts() {
   const [error, setError] = useState(null);
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${WP_BASE_URL}/wp/v2/posts?per_page=3&_embed`, {
+    fetch(`${WP_BASE_URL}/wp/v2/posts?per_page=3&_embed&_=${Date.now()}`, {
       signal: controller.signal,
+      cache: 'no-store',
       headers: { Accept: 'application/json' },
     })
       .then(async (response) => {
