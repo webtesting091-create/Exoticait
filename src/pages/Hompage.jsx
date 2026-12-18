@@ -1140,6 +1140,45 @@ function FloatingAudit({ href, label }) {
   return <A className="btn btnp floating-audit" href={href} hidden={!visible} tabIndex={visible ? 0 : -1} aria-hidden={!visible}>{label}</A>;
 }
 
+const BUILD_DEFAULTS = {
+  title: 'Let’s Build What You’re Planning Next',
+  text: '30 minutes. No pitch deck. We’ll listen to your challenge, share relevant work, and tell you exactly how we’d approach it.',
+  cta_label: 'Book a Discovery Call',
+  cta_url: '/contact',
+  checks: ['Free discovery call', 'No commitment required', 'NDA signed upfront', 'Response within 4 hours'],
+};
+
+function BuildCta({ d: apiData }) {
+  const d = { ...BUILD_DEFAULTS, ...(apiData || {}) };
+  const checks = list(d.checks).map(str).filter(Boolean);
+  return (
+    <section id={d.anchor || 'build'} className="bcta" aria-labelledby="bcta-title">
+      <div className="bcta__inner">
+        <div className="bcta__copy">
+          <h2 className="bcta__title disp" id="bcta-title">{d.title}</h2>
+          {d.text && <p className="bcta__text">{d.text}</p>}
+          {checks.length > 0 && (
+            <ul className="bcta__checks">
+              {checks.map((c, i) => (
+                <li key={i}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  {c}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        {d.cta_label && (
+          <A className="bcta__btn" href={d.cta_url}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18 M8 3v4 M16 3v4" /></svg>
+            {d.cta_label}
+          </A>
+        )}
+      </div>
+    </section>
+  );
+}
+
 const REGISTRY = {
   hero: Hero, problems: Problems, ai_in_action: AiAction, system: System,
   work: Work, clients: Clients, process: Process, why: Why, roi: Roi, faq: Faq, contact: Contact,
@@ -1147,6 +1186,7 @@ const REGISTRY = {
   what_we_do_2: WhatWeDo2,
   trust_stats: TrustStats,
   testimonials: Testimonials,
+  build_cta: BuildCta,
 };
 const RESERVED = ['seo', 'sections_order'];
 const BLOG_SECTION_KEYS = new Set(['blog', 'blogs', 'articles', 'latest_articles', 'insights']);
@@ -1192,6 +1232,10 @@ export default function Home() {
     const contactIndex = orderedKeys.indexOf('contact');
     orderedKeys.splice(contactIndex === -1 ? orderedKeys.length : contactIndex, 0, 'blog');
   }
+  const buildCtaIndex = orderedKeys.indexOf('build_cta');
+  if (buildCtaIndex !== -1) orderedKeys.splice(buildCtaIndex, 1);
+  const blogIndex = orderedKeys.indexOf(configuredBlogKey || 'blog');
+  if (blogIndex !== -1) orderedKeys.splice(blogIndex + 1, 0, 'build_cta');
   const testimonialProcessIndex = orderedKeys.indexOf('process');
   if (testimonialProcessIndex !== -1) {
     const testimonialsIndex = orderedKeys.indexOf('testimonials');
@@ -1223,6 +1267,8 @@ export default function Home() {
         ? (data.trust_stats || {})
         : key === 'testimonials'
           ? (data.testimonials || {})
+          : key === 'build_cta'
+            ? (data.build_cta || {})
           : data[key];
     if (!d || typeof d !== 'object') return null;
     if (key === 'services') return null;
