@@ -8,6 +8,8 @@ import ServicesPage from "./pages/ServicesPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 import IndustryPage from "./pages/IndustryPage";
 import AboutPage from "./pages/AboutPage";
+import "./App.css";
+
 /** Scrolls to the top on every page change (but leaves #hash links alone). */
 function ScrollToTop() {
   const { pathname, hash } = useLocation();

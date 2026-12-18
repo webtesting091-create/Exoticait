@@ -7,3 +7,7 @@
     background: transparent !important;
 }
 
+img.exo-footer__badge {
+    max-width: 180px !important
+}
+
