@@ -611,24 +611,22 @@ function Work({ d }) {
 
 function Clients({ d }) {
   const items = list(d.items);
+  if (!items.length) return null;
   return (
     <section id={d.anchor || 'client-stories'} style={{ background: '#FFFFFF' }}>
       <div style={wrap('72px clamp(20px, 4vw, 48px)')}>
         <h2 className="rv page-h2">{d.title}</h2>
-        {!items.length && (d.empty_text || d.text) && <p className="page-lead" style={{ margin: '22px 0 0' }}>{d.empty_text || d.text}</p>}
-        {!!items.length && (
-          <div className="page-grid" style={{ marginTop: '28px' }}>
-            {items.map((q, i) => (
-              <figure key={i} className="row rv page-card" style={{ margin: '0' }}>
-                <blockquote style={{ margin: '0', fontSize: '17px', lineHeight: '1.65', color: '#3A403A' }}>{q.quote}</blockquote>
-                <figcaption style={{ marginTop: '18px', fontSize: '14px', color: '#4B524A' }}>
-                  <strong style={{ display: 'block', color: '#1C1C1C' }}>{q.name || q.author}</strong>
-                  {[q.role, q.company].filter(Boolean).join(', ')}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
+        <div className="page-grid" style={{ marginTop: '28px' }}>
+          {items.map((q, i) => (
+            <figure key={i} className="row rv page-card" style={{ margin: '0' }}>
+              <blockquote style={{ margin: '0', fontSize: '17px', lineHeight: '1.65', color: '#3A403A' }}>{q.quote}</blockquote>
+              <figcaption style={{ marginTop: '18px', fontSize: '14px', color: '#4B524A' }}>
+                <strong style={{ display: 'block', color: '#1C1C1C' }}>{q.name || q.author}</strong>
+                {[q.role, q.company].filter(Boolean).join(', ')}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );
