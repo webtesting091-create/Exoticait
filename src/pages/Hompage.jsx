@@ -634,6 +634,71 @@ function Clients({ d }) {
   );
 }
 
+const TM_DEFAULTS = {
+  eyebrow: '09 · What our clients say',
+  autoplay: true,
+  items: [{
+    quote: '[Add a verified client testimonial here. Keep it specific: the problem, what Exotica built and what changed.]',
+    name: '[Client name]',
+    role: '[Title, Company]',
+    project: '[Project]',
+    image_url: '',
+  }],
+};
+
+function Testimonials({ d: apiData }) {
+  const d = { ...TM_DEFAULTS, ...(apiData || {}) };
+  const items = list(d.items).length ? list(d.items) : TM_DEFAULTS.items;
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const idx = Math.min(i, items.length - 1);
+  const t = items[idx] || {};
+  const autoplay = !(d.autoplay === false || d.autoplay === 0 || d.autoplay === '0' || d.autoplay === 'false');
+
+  useEffect(() => {
+    if (!autoplay || paused || items.length < 2) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = setInterval(() => setI((n) => (n + 1) % items.length), 7000);
+    return () => clearInterval(id);
+  }, [autoplay, paused, items.length]);
+
+  const initial = (str(t.name).match(/[A-Za-z0-9]/) || ['A'])[0].toUpperCase();
+  const sub = [t.role, t.project].filter(Boolean).join(' · ');
+
+  return (
+    <section id={d.anchor || 'testimonials'} className="tm" aria-roledescription="carousel" aria-label={str(d.eyebrow) || 'Testimonials'}
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <div className="tm__inner">
+        {d.eyebrow && <p className="tm__eyebrow">{d.eyebrow}</p>}
+        <svg className="tm__mark" width="64" height="56" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 11H6.5C6.8 8.5 8 7.3 10 7V4C6 4.4 3.5 7 3.5 11.5V19H10V11Z M20.5 11H17c.3-2.5 1.5-3.7 3.5-4V4C16.5 4.4 14 7 14 11.5V19h6.5v-8Z" />
+        </svg>
+        <figure className="tm__slide" key={idx} aria-live={paused ? 'polite' : 'off'}>
+          <blockquote className="tm__quote disp">{t.quote}</blockquote>
+          <figcaption className="tm__foot">
+            <div className="tm__who">
+              {t.image_url
+                ? <img className="tm__avatar" src={t.image_url} alt="" loading="lazy" />
+                : <span className="tm__avatar tm__avatar--letter disp" aria-hidden="true">{initial}</span>}
+              <span>
+                <strong className="tm__name">{t.name}</strong>
+                {sub && <span className="tm__sub">{sub}</span>}
+              </span>
+            </div>
+            {items.length > 1 && (
+              <div className="tm__dots" role="group" aria-label="Choose testimonial">
+                {items.map((_, k) => (
+                  <button key={k} type="button" className={'tm__dot' + (k === idx ? ' is-on' : '')} aria-label={`Testimonial ${k + 1} of ${items.length}`} aria-current={k === idx ? 'true' : undefined} onClick={() => setI(k)} />
+                ))}
+              </div>
+            )}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 function Process({ d }) {
   const steps = list(d.steps);
   const tlRef = useRef(null);
@@ -1083,6 +1148,7 @@ const REGISTRY = {
   blog: Blog,
   what_we_do_2: WhatWeDo2,
   trust_stats: TrustStats,
+  testimonials: Testimonials,
 };
 const RESERVED = ['seo', 'sections_order'];
 const BLOG_SECTION_KEYS = new Set(['blog', 'blogs', 'articles', 'latest_articles', 'insights']);
@@ -1128,6 +1194,12 @@ export default function Home() {
     const contactIndex = orderedKeys.indexOf('contact');
     orderedKeys.splice(contactIndex === -1 ? orderedKeys.length : contactIndex, 0, 'blog');
   }
+  const testimonialProcessIndex = orderedKeys.indexOf('process');
+  if (testimonialProcessIndex !== -1) {
+    const testimonialsIndex = orderedKeys.indexOf('testimonials');
+    if (testimonialsIndex !== -1) orderedKeys.splice(testimonialsIndex, 1);
+    orderedKeys.splice(orderedKeys.indexOf('process'), 0, 'testimonials');
+  }
   const processIndex = orderedKeys.indexOf('process');
   if (processIndex !== -1) {
     const trustIndex = orderedKeys.indexOf('trust_stats');
@@ -1147,7 +1219,13 @@ export default function Home() {
       : 'New articles are on the way. Check back soon.',
   };
   const nodes = orderedKeys.map((key) => {
-    const d = key === 'blog' ? blogData : key === 'trust_stats' ? (data.trust_stats || {}) : data[key];
+    const d = key === 'blog'
+      ? blogData
+      : key === 'trust_stats'
+        ? (data.trust_stats || {})
+        : key === 'testimonials'
+          ? (data.testimonials || {})
+          : data[key];
     if (!d || typeof d !== 'object') return null;
     if (key === 'services') return null;
     if (key === 'built_with') return shown.has('hero') && data.hero ? null : <div key={key}><BuiltWith d={d} /></div>; // rendered inside the hero
