@@ -2531,3 +2531,77 @@
 @media (max-width: 899px) {
   .ex .hero-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
+.wwd2__num {
+    color: #87918c !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+.wwd2__ico {
+    width: 44px !important;
+    height: 44px !important;
+}
+.ex img, .ex svg {
+    width: 20px !important;
+    height: 20px;
+}
+.wwd2__arrow {
+    font-size: 22px !important;
+}
+.wwd2__name {
+    font-size: 30px !important;
+    color: #7A8178 !important;
+    padding-left: 20px !important;
+    line-height: 38px !important;
+}
+.wwd2__tab.is-active .wwd2__name {
+    font-weight: 600 !important;
+    color: #1c1c1c !important;
+}
+.wwd2__ptitle {
+    font-size: 40px !important;
+    color: #1c1c1c !important;
+    margin: 15px 0 30px !important;
+}
+.wwd2__facts dt {
+    margin: 0 0 6px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+    color: #4A7324 !important;
+}
+.wwd2__facts dt {
+    margin: 0 0 6px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+    color: #4A7324 !important;
+}
+.wwd2__facts {
+    margin-top: 36px !important;
+    gap: 26px !important;
+}
+.wwd2__panel {
+    padding: 48px 46px 48px !important;
+}
+
+.wwd2__tags {
+    margin-top: 34px !important;
+    padding-top: 24px !important;
+    border-top: 1px solid #C9DBB2 !important;
+}
+
+.wwd2__badge {
+    position: relative !important;
+    width: 56px !important;
+    height: 56px !important;
+    margin-bottom: 22px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    background: #FFFFFF !important;
+    color: #4A7324 !important;
+    box-shadow: 0 8px 24px rgba(74, 115, 36, .10) !important;
+}
