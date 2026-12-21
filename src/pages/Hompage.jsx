@@ -362,7 +362,6 @@ function WhatWeDo2({ d: apiData }) {
                 tabIndex={i === active ? 0 : -1}
                 className={"wwd2__tab" + (i === active ? " is-active" : "")}
                 onClick={() => setActive(i)}
-                onPointerEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 onKeyDown={(e) => onKey(e, i)}
               >
