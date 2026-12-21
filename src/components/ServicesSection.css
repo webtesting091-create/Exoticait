@@ -1,0 +1,88 @@
+/* Services section: all classes are scoped under .exo-whatwedo */
+.exo-whatwedo { background: #FFFFFF; color: #1C1C1C; }
+.exo-whatwedo *, .exo-whatwedo *::before, .exo-whatwedo *::after { box-sizing: border-box; }
+.exo-whatwedo .exo-whatwedo__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px) clamp(64px, 8vw, 110px);
+}
+
+/* header */
+.exo-whatwedo .exo-whatwedo__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px; margin-bottom: 56px; }
+.exo-whatwedo .exo-whatwedo__heading { max-width: 720px; }
+.exo-whatwedo .exo-whatwedo__eyebrow { margin: 0 0 18px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #4A7324; }
+.exo-whatwedo .exo-whatwedo__title { margin: 0; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.02; font-weight: 800; letter-spacing: -0.04em; color: #1C1C1C; }
+.exo-whatwedo .exo-whatwedo__intro { margin: 0; max-width: 380px; font-size: 16px; line-height: 1.65; color: #4B524A; }
+
+/* layout */
+.exo-whatwedo .exo-whatwedo__body { display: flex; flex-wrap: wrap; gap: 48px; }
+.exo-whatwedo .exo-whatwedo__list,
+.exo-whatwedo .exo-whatwedo__panel { flex: 1 1 460px; min-width: 0; }
+.exo-whatwedo .exo-whatwedo__list { border-top: 1px solid #E1E7D8; }
+
+/* tabs */
+.exo-whatwedo .exo-whatwedo__tab {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0;
+  padding: 22px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #E1E7D8;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.exo-whatwedo .exo-whatwedo__tab:focus-visible { outline: 2px solid #4A7324; outline-offset: 2px; }
+.exo-whatwedo .exo-whatwedo__num { width: 28px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; color: #8A9187; }
+.exo-whatwedo .exo-whatwedo__icon {
+  width: 44px; height: 44px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; background: #EEF5E3; color: #4A7324;
+  transition: background-color .3s ease, color .3s ease;
+}
+.exo-whatwedo .exo-whatwedo__name { flex: 1; font-family: 'Manrope', sans-serif; font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; letter-spacing: -0.02em; color: #7A8178; transition: color .3s ease; }
+.exo-whatwedo .exo-whatwedo__arrow { display: flex; color: #C9D1C2; transition: color .3s ease, transform .3s ease; }
+
+.exo-whatwedo .exo-whatwedo__tab:hover .exo-whatwedo__name { color: #1C1C1C; }
+.exo-whatwedo .exo-whatwedo__tab:hover .exo-whatwedo__arrow { transform: translateX(4px); }
+.exo-whatwedo .exo-whatwedo__tab.exo-whatwedo--active .exo-whatwedo__num { color: #4A7324; }
+.exo-whatwedo .exo-whatwedo__tab.exo-whatwedo--active .exo-whatwedo__icon { background: #4A7324; color: #FFFFFF; }
+.exo-whatwedo .exo-whatwedo__tab.exo-whatwedo--active .exo-whatwedo__name { color: #1C1C1C; }
+.exo-whatwedo .exo-whatwedo__tab.exo-whatwedo--active .exo-whatwedo__arrow { color: #4A7324; }
+
+/* detail panel */
+.exo-whatwedo .exo-whatwedo__panel { position: relative; overflow: hidden; background: #EEF5E3; padding: clamp(32px, 4vw, 56px); border-radius: 4px; }
+.exo-whatwedo .exo-whatwedo__rings { position: absolute; right: -60px; top: -60px; opacity: .3; fill: none; stroke: #6E9B3A; pointer-events: none; }
+.exo-whatwedo .exo-whatwedo__content { position: relative; animation: exo-whatwedo-in .45s cubic-bezier(.2, .7, .2, 1) both; }
+.exo-whatwedo .exo-whatwedo__badge {
+  width: 56px; height: 56px; margin-bottom: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px; background: #FFFFFF; color: #4A7324;
+  box-shadow: 0 8px 24px rgba(74, 115, 36, .10);
+}
+.exo-whatwedo .exo-whatwedo__kicker { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A7324; }
+.exo-whatwedo .exo-whatwedo__panel-title { margin: 14px 0 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; color: #1C1C1C; }
+.exo-whatwedo .exo-whatwedo__facts { margin: 36px 0 0; display: grid; gap: 26px; }
+.exo-whatwedo .exo-whatwedo__facts dt { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #4A7324; }
+.exo-whatwedo .exo-whatwedo__facts dd { margin: 0; font-size: 16px; line-height: 1.6; color: #3A403A; }
+.exo-whatwedo .exo-whatwedo__tags { list-style: none; margin: 34px 0 0; padding: 24px 0 0; border-top: 1px solid #C9DBB2; display: flex; flex-wrap: wrap; gap: 10px; }
+.exo-whatwedo .exo-whatwedo__tags li { margin: 0; font-size: 13px; padding: 7px 12px; border: 1px solid #C9DBB2; background: #FFFFFF; color: #3A403A; border-radius: 2px; }
+
+@keyframes exo-whatwedo-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 480px) {
+  .exo-whatwedo .exo-whatwedo__tab { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exo-whatwedo .exo-whatwedo__content { animation: none; }
+  .exo-whatwedo .exo-whatwedo__tab * { transition: none; }
+}

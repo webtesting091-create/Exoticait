@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { HOME_API, WP_BASE_URL } from '../services/api';
 import './Homepage.css';
 import { HeroNetwork, HeroFilm, HeroWord, WorkflowMotion, useSiteMotion } from './HomepageMotion';
-
+import ServicesSection from '../components/ServicesSection';
 /* ------------------------------------------------------------------
    Exotica homepage (no header/footer).
    Markup, classes, inline styles and animations are a 1:1 port of the Lovable homepage (HomeTemplate.tsx).
@@ -131,7 +131,7 @@ function useLatestBlogPosts() {
   return { posts, error };
 }
 
-/* ---------------- typewriter (Lovable LeakTypewriter, lines + prefix WP se) ---------------- */
+/* ---------------- typewriter (Lovable LeakTypewriter, lines and prefix from WP) ---------------- */
 function LeakTypewriter({ lines, prefix }) {
   const LINES = lines;
   const [text, setText] = useState(LINES[0] || '');
@@ -250,11 +250,7 @@ function Hero({ d, built }) {
 
 
 
-// ─── homepage.jsx me paste karo: `const REGISTRY = {` se THEEK PEHLE ───
-// (useState already import hai, naya import nahi chahiye)
-
-/* Default content = what the screenshot shows. Items 2–6 are placeholder copy: edit freely.
-   If the WP API returns data.what_we_do_2, that overrides these defaults. */
+/* Old "What we do" section, replaced by ServicesSection
 const WWD2_DEFAULTS = {
   eyebrow: "What we do",
   title: "Six capabilities. One team accountable for the outcome.",
@@ -410,14 +406,7 @@ function WhatWeDo2({ d: apiData }) {
     </section>
   );
 }
-
-
-
-
-
-
-
-
+*/
 
 function Problems({ d }) {
   return (
@@ -1186,7 +1175,7 @@ const REGISTRY = {
   hero: Hero, problems: Problems, ai_in_action: AiAction, system: System,
   work: Work, clients: Clients, process: Process, why: Why, roi: Roi, faq: Faq, contact: Contact,
   blog: Blog,
-  what_we_do_2: WhatWeDo2,
+  what_we_do_2: ServicesSection,
   trust_stats: TrustStats,
   testimonials: Testimonials,
   build_cta: BuildCta,
