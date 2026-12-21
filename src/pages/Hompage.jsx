@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { HOME_API, WP_BASE_URL } from '../services/api';
 import './Homepage.css';
-import { HeroNetwork, HeroFilm, HeroWord, WorkflowMotion, useSiteMotion } from './HomepageMotion';
+import TechPartners from '../components/TechPartners';
+import { HeroNetwork, HeroFilm, HeroWord, useSiteMotion } from './HomepageMotion';
 import ServicesSection from '../components/ServicesSection';
 /* ------------------------------------------------------------------
    Exotica homepage (no header/footer).
@@ -250,163 +251,6 @@ function Hero({ d, built }) {
 
 
 
-/* Old "What we do" section, replaced by ServicesSection
-const WWD2_DEFAULTS = {
-  eyebrow: "What we do",
-  title: "Six capabilities. One team accountable for the outcome.",
-  intro:
-    "Strategy, design, engineering and automation under one roof, so nothing gets lost between vendors.",
-  labels: { build: "What we build", problem: "The problem it solves", value: "The value" },
-  items: [
-    {
-      title: "Intelligent Automation",
-      kicker: "Workflows",
-      build: "End-to-end workflows that move data between your CRM, inbox, payments and documents, without anyone copying and pasting.",
-      problem: "Teams losing hours to re-keying data, chasing follow-ups and stitching tools together by hand.",
-      value: "Faster turnaround, fewer errors, and people freed up for human work.",
-      tags: ["n8n", "Make.com", "Zapier", "Airtable", "Webhooks & APIs"],
-      icon_path: "M20 8a8 8 0 0 0-15 1 M4 16a8 8 0 0 0 15-1 M20 3v5h-5 M4 21v-5h5",
-    },
-    {
-      title: "AI Agents & Assistants",
-      kicker: "Agents",
-      build: "Agents that answer, decide what comes next and act inside your systems.",
-      problem: "Repetitive questions and approvals that wait on a person to read, decide and click.",
-      value: "Instant responses, consistent decisions, and people only where judgement is needed.",
-      tags: ["LangGraph", "LangChain", "Claude", "OpenAI", "MCP"],
-      icon_path: "M8 3h8v4H8z M3 17h6v4H3z M15 17h6v4h-6z M12 7v5 M6 17v-5h12v5",
-    },
-    {
-      title: "Custom Software & Platforms",
-      kicker: "Software",
-      build: "Portals, dashboards and internal platforms built where no off-the-shelf product fits.",
-      problem: "Workarounds and spreadsheets that stop scaling as the business grows.",
-      value: "One system shaped around how you actually work and compete.",
-      tags: ["Python", "Node.js", "React", "Flutter"],
-      icon_path: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16",
-    },
-    {
-      title: "Web & Mobile Experiences",
-      kicker: "Experiences",
-      build: "Websites and apps that turn interest into enquiries and customers.",
-      problem: "Slow, dated sites and apps that lose visitors before they get in touch.",
-      value: "Faster pages, clearer journeys and every enquiry landing in your CRM.",
-      tags: ["WordPress", "Shopify", "Next.js", "Flutter"],
-      icon_path: "M3 4h18v13H3z M8 21h8 M12 17v4",
-    },
-    {
-      title: "CRM & Revenue Systems",
-      kicker: "Revenue",
-      build: "CRM setup, pipelines and reporting that connect marketing, sales and billing.",
-      problem: "Leads, deals and invoices living in separate tools with no shared view.",
-      value: "A clear picture of pipeline and cash, with follow-up that happens on time.",
-      tags: ["HubSpot", "Salesforce", "Zoho", "Pipedrive"],
-      icon_path: "M4 20V4 M4 20h17 M8 16v-5 M12 16V8 M16 16v-7",
-    },
-    {
-      title: "Search & Growth Marketing",
-      kicker: "Growth",
-      build: "Search, content and campaigns that make you visible in search engines and AI answers.",
-      problem: "Good services that customers never find, or can't tell apart from competitors.",
-      value: "More qualified enquiries from people already looking for what you do.",
-      tags: ["SEO", "AEO", "GEO", "Google Ads"],
-      icon_path: "M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14 M16 16l5 5",
-    },
-  ],
-};
-
-function WhatWeDo2({ d: apiData }) {
-  const d = { ...WWD2_DEFAULTS, ...(apiData || {}) };
-  const labels = { ...WWD2_DEFAULTS.labels, ...(d.labels || {}) };
-  const items = Array.isArray(d.items) && d.items.length ? d.items : WWD2_DEFAULTS.items;
-  const [active, setActive] = useState(0);
-  const cur = items[active] || items[0];
-  const pad = (n) => String(n + 1).padStart(2, "0");
-
-  const onKey = (e, i) => {
-    let n = null;
-    if (e.key === "ArrowDown") n = (i + 1) % items.length;
-    if (e.key === "ArrowUp") n = (i - 1 + items.length) % items.length;
-    if (n !== null) {
-      e.preventDefault();
-      setActive(n);
-      document.getElementById(`wwd2-tab-${n}`)?.focus();
-    }
-  };
-
-  return (
-    <section className="wwd2" id="what-we-do-2" aria-labelledby="wwd2-title">
-      <div className="wwd2__inner">
-        <header className="wwd2__head">
-          <div>
-            <p className="wwd2__eyebrow">{d.eyebrow}</p>
-            <h2 className="wwd2__title" id="wwd2-title">{d.title}</h2>
-          </div>
-          <p className="wwd2__intro">{d.intro}</p>
-        </header>
-
-        <div className="wwd2__body">
-          <div className="wwd2__list" role="tablist" aria-orientation="vertical">
-            {items.map((it, i) => (
-              <button
-                key={i}
-                id={`wwd2-tab-${i}`}
-                type="button"
-                role="tab"
-                aria-selected={i === active}
-                aria-controls="wwd2-panel"
-                tabIndex={i === active ? 0 : -1}
-                className={"wwd2__tab" + (i === active ? " is-active" : "")}
-                onClick={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                onKeyDown={(e) => onKey(e, i)}
-              >
-                <span className="wwd2__num" aria-hidden="true">{pad(i)}</span>
-                <span className="wwd2__ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={it.icon_path} />
-                  </svg>
-                </span>
-                <span className="wwd2__name">{it.title}</span>
-                <span className="wwd2__arrow" aria-hidden="true">→</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="wwd2__panel" id="wwd2-panel" role="tabpanel" aria-labelledby={`wwd2-tab-${active}`}>
-            <svg className="wwd2__rings" viewBox="0 0 200 200" aria-hidden="true">
-              <circle cx="150" cy="50" r="30" />
-              <circle cx="150" cy="50" r="55" />
-              <circle cx="150" cy="50" r="80" />
-              <circle cx="150" cy="50" r="105" />
-            </svg>
-
-            <span className="wwd2__badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d={cur.icon_path} />
-              </svg>
-            </span>
-            <p className="wwd2__kicker">{pad(active)} · {cur.kicker}</p>
-            <h3 className="wwd2__ptitle">{cur.title}</h3>
-
-            <dl className="wwd2__facts">
-              <div><dt>{labels.build}</dt><dd>{cur.build}</dd></div>
-              <div><dt>{labels.problem}</dt><dd>{cur.problem}</dd></div>
-              <div><dt>{labels.value}</dt><dd>{cur.value}</dd></div>
-            </dl>
-
-            {Array.isArray(cur.tags) && cur.tags.length > 0 && (
-              <ul className="wwd2__tags">
-                {cur.tags.map((t, k) => <li key={k}>{t}</li>)}
-              </ul>
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-*/
 
 function Problems({ d }) {
   return (
@@ -453,6 +297,44 @@ function Problems({ d }) {
 
 const normStep = (s) => (Array.isArray(s) ? { title: s[0], text: s[1], tag: s[2] } : s || {});
 
+/* "Example workflow" steps: all text and tags come from the API */
+function ExoWorkflow({ steps, name }) {
+  const ref = useRef(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return undefined;
+    if (!('IntersectionObserver' in window)) { setLive(true); return undefined; }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setLive(true); io.disconnect(); }
+    }, { threshold: 0.2 });
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+  /* The AI step is filled. If the API sends no tags, step 2 is filled. */
+  const hasTags = steps.some((s) => s.tag);
+  return (
+    <ol ref={ref} className={`exo-flow${live ? ' exo-flow--live' : ''}`} aria-label={name}>
+      {steps.map((s, i) => {
+        const filled = hasTags ? s.tag === 'AI' : i === 1;
+        return (
+          <li key={i} className={`exo-flow__step${filled ? ' exo-flow__step--filled' : ''}`} style={{ '--exo-i': i }}>
+            <div className="exo-flow__rail" aria-hidden="true">
+              <span className="exo-flow__dot disp">{i + 1}</span>
+              <span className="exo-flow__line" />
+            </div>
+            <p className="exo-flow__title">
+              {s.title}
+              {s.tag && <span className="exo-flow__tag">{s.tag}</span>}
+            </p>
+            <p className="exo-flow__text">{s.text}</p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 function AiAction({ d }) {
   const tabs = list(d.tabs);
   const [a, setA] = useState(0);
@@ -487,21 +369,7 @@ function AiAction({ d }) {
               {t.before && <p style={{ margin: '0', fontSize: '14px', lineHeight: '1.6', color: '#5B625A' }}><span style={{ color: '#9A4F33', fontWeight: '600' }}>{d.before_label || 'Before:'}</span>{' '}<span className="sc-interp">{t.before}</span></p>}
               {steps.length > 0 && <>
                 <p style={{ margin: '28px 0 12px', fontSize: '12px', fontWeight: '700', color: G }}>{d.workflow_label || 'Example workflow'}</p>
-                <WorkflowMotion name={t.label} style={{ marginTop: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0', position: 'relative' }}>
-                  {steps.map((s, i) => (
-                    <div key={i} className="workflow-step" data-tag={s.tag} style={{ position: 'relative', padding: '0 18px 0 0' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0', marginBottom: '16px' }}>
-                        <span className="disp workflow-circle" style={{ width: '38px', height: '38px', flex: 'none', border: '1.5px solid #6E9B3A', background: s.tag === 'AI' ? '#6E9B3A' : '#FFFFFF', color: s.tag === 'AI' ? '#FFFFFF' : G, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: '800', borderRadius: '50%' }}><span className="sc-interp">{i + 1}</span></span>
-                        <svg height="2" style={{ flex: '1', minWidth: '20px' }} aria-hidden="true"><line className="flow" x1="0" y1="1" x2="400" y2="1" stroke="#9DBE6E" strokeWidth="2" /></svg>
-                      </div>
-                      <p style={{ margin: '0', fontSize: '12px', fontWeight: '700', letterSpacing: '.12em', textTransform: 'uppercase', color: G }}>
-                        <span className="sc-interp">{s.title}</span>
-                        {s.tag && <span className="workflow-tag" style={{ display: 'inline-block', marginLeft: '6px', border: `1px solid ${G}`, borderRadius: '999px', padding: '2px 6px', fontSize: '10px', letterSpacing: '0', textTransform: 'none', color: G }}>{s.tag}</span>}
-                      </p>
-                      <p style={{ margin: '6px 0 0', fontSize: '15px', lineHeight: '1.5', color: '#3A403A' }}><span className="sc-interp">{s.text}</span></p>
-                    </div>
-                  ))}
-                </WorkflowMotion>
+                <ExoWorkflow key={a} name={t.label} steps={steps} />
               </>}
               {t.outcome && (
                 <div style={{ marginTop: '40px', paddingTop: '28px', borderTop: '1px solid #E1E7D8', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '20px' }}>
@@ -639,21 +507,23 @@ const TM_DEFAULTS = {
 function Testimonials({ d: apiData }) {
   const d = { ...TM_DEFAULTS, ...(apiData || {}) };
   const items = list(d.items).length ? list(d.items) : TM_DEFAULTS.items;
-  const [i, setI] = useState(0);
+  /* Current slide, the one leaving, and the direction of travel */
+  const [slide, setSlide] = useState({ i: 0, prev: null, dir: 1 });
   const [paused, setPaused] = useState(false);
-  const idx = Math.min(i, items.length - 1);
-  const t = items[idx] || {};
+  const idx = Math.min(slide.i, items.length - 1);
   const autoplay = !(d.autoplay === false || d.autoplay === 0 || d.autoplay === '0' || d.autoplay === 'false');
 
   useEffect(() => {
     if (!autoplay || paused || items.length < 2) return undefined;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = setInterval(() => setI((n) => (n + 1) % items.length), 7000);
+    const id = setInterval(() => setSlide((v) => ({ i: (v.i + 1) % items.length, prev: v.i, dir: 1 })), 7000);
     return () => clearInterval(id);
   }, [autoplay, paused, items.length]);
 
-  const initial = (str(t.name).match(/[A-Za-z0-9]/) || ['A'])[0].toUpperCase();
-  const sub = [t.role, t.project].filter(Boolean).join(' · ');
+  const goTo = (k) => {
+    if (k !== idx) setSlide({ i: k, prev: idx, dir: k > idx ? 1 : -1 });
+  };
+  const stateClass = (k) => (k === idx ? ' is-active' : k === slide.prev ? ' is-leaving' : '');
 
   return (
     <section id={d.anchor || 'testimonials'} className="tm" aria-roledescription="carousel" aria-label={str(d.eyebrow) || 'Testimonials'}
@@ -663,22 +533,34 @@ function Testimonials({ d: apiData }) {
         <svg className="tm__mark" width="64" height="56" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M10 11H6.5C6.8 8.5 8 7.3 10 7V4C6 4.4 3.5 7 3.5 11.5V19H10V11Z M20.5 11H17c.3-2.5 1.5-3.7 3.5-4V4C16.5 4.4 14 7 14 11.5V19h6.5v-8Z" />
         </svg>
-        <figure className="tm__slide" key={idx} aria-live={paused ? 'polite' : 'off'}>
-          <blockquote className="tm__quote disp">{t.quote}</blockquote>
+        <figure className="tm__slide exo-tm" style={{ '--exo-tm-x': `${slide.dir * 40}px` }} aria-live={paused ? 'polite' : 'off'}>
+          <div className="exo-tm__stack">
+            {items.map((q, k) => (
+              <blockquote key={k} className={`tm__quote disp exo-tm__item${stateClass(k)}`} aria-hidden={k !== idx}>{q.quote}</blockquote>
+            ))}
+          </div>
           <figcaption className="tm__foot">
-            <div className="tm__who">
-              {t.image_url
-                ? <img className="tm__avatar" src={t.image_url} alt="" loading="lazy" />
-                : <span className="tm__avatar tm__avatar--letter disp" aria-hidden="true">{initial}</span>}
-              <span>
-                <strong className="tm__name">{t.name}</strong>
-                {sub && <span className="tm__sub">{sub}</span>}
-              </span>
+            <div className="exo-tm__stack">
+              {items.map((q, k) => {
+                const sub = [q.role, q.project].filter(Boolean).join(' · ');
+                const initial = (str(q.name).match(/[A-Za-z0-9]/) || ['A'])[0].toUpperCase();
+                return (
+                  <div key={k} className={`tm__who exo-tm__item${stateClass(k)}`} aria-hidden={k !== idx}>
+                    {q.image_url
+                      ? <img className="tm__avatar" src={q.image_url} alt="" />
+                      : <span className="tm__avatar tm__avatar--letter disp" aria-hidden="true">{initial}</span>}
+                    <span>
+                      <strong className="tm__name">{q.name}</strong>
+                      {sub && <span className="tm__sub">{sub}</span>}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
             {items.length > 1 && (
               <div className="tm__dots" role="group" aria-label="Choose testimonial">
                 {items.map((_, k) => (
-                  <button key={k} type="button" className={'tm__dot' + (k === idx ? ' is-on' : '')} aria-label={`Testimonial ${k + 1} of ${items.length}`} aria-current={k === idx ? 'true' : undefined} onClick={() => setI(k)} />
+                  <button key={k} type="button" className={'tm__dot' + (k === idx ? ' is-on' : '')} aria-label={`Testimonial ${k + 1} of ${items.length}`} aria-current={k === idx ? 'true' : undefined} onClick={() => goTo(k)} />
                 ))}
               </div>
             )}
@@ -1181,6 +1063,8 @@ const REGISTRY = {
   build_cta: BuildCta,
 };
 const RESERVED = ['seo', 'sections_order'];
+/* The tech partners slider is shown above this section number (1 = hero) */
+const TECH_PARTNERS_ABOVE_SECTION = 4;
 const BLOG_SECTION_KEYS = new Set(['blog', 'blogs', 'articles', 'latest_articles', 'insights']);
 
 /* ---------------- page ---------------- */
@@ -1269,7 +1153,8 @@ export default function Home() {
     if (key === 'problems') return <Problems key={key} d={d} />;
     const C = REGISTRY[key] || Generic;
     return <C key={key} d={d} />;
-  });
+  }).filter(Boolean); // keep only sections that actually render
+  nodes.splice(TECH_PARTNERS_ABOVE_SECTION - 1, 0, <TechPartners key="tech_partners" />);
   return (
     <div className="ex" data-document-role="page" style={{ fontFamily: "'Open Sans', system-ui, sans-serif", color: '#1C1C1C', background: '#FFFFFF', width: '100%', overflowX: 'clip' }}>
       {nodes}
