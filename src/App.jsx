@@ -66,7 +66,6 @@ function AppContent() {
   return (
     <>
       <ScrollToTop />
-      <SectionScrollEffects />
       <Header />
 
       <Routes>
