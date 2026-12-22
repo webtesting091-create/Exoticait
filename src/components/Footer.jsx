@@ -13,6 +13,13 @@ import './Footer.css';
 
 const isExternal = (url = '') => /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url);
 
+const PUBLIC_LEGAL_URLS = {
+  '/privacy-policy': 'https://exoticaitsolutions.com/privacy-policy/',
+  '/privacy-policy/': 'https://exoticaitsolutions.com/privacy-policy/',
+  '/terms': 'https://exoticaitsolutions.com/terms-and-conditions/',
+  '/terms/': 'https://exoticaitsolutions.com/terms-and-conditions/',
+};
+
 function resolveEndpoint(endpoint) {
   if (endpoint) return endpoint;
   const root =
@@ -51,24 +58,25 @@ function useFooterData(endpoint) {
 
 function SmartLink({ link, linkComponent: LinkComp, className }) {
   const { url = '', label, new_tab: newTab } = link;
-  const external = isExternal(url);
+  const destination = PUBLIC_LEGAL_URLS[url] || url;
+  const external = isExternal(destination);
 
   if (newTab) {
     return (
-      <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
+      <a href={destination} target="_blank" rel="noopener noreferrer" className={className}>
         {label}
       </a>
     );
   }
-  if (LinkComp && !external && url.startsWith('/')) {
+  if (LinkComp && !external && destination.startsWith('/')) {
     return (
-      <LinkComp to={url} className={className}>
+      <LinkComp to={destination} className={className}>
         {label}
       </LinkComp>
     );
   }
   return (
-    <a href={url || '#'} className={className}>
+    <a href={destination || '#'} className={className}>
       {label}
     </a>
   );

@@ -85,7 +85,7 @@ function AppContent() {
         <Route path="*" element={<NotFound />} />
       </Routes>
 
-      <Footer />
+      <Footer linkComponent={Link} />
     </>
   );
 }
