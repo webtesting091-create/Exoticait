@@ -882,7 +882,7 @@ function Blog({ d }) {
                   <img src={p.image_url} alt="" loading="lazy" style={{ display: 'block', width: '100%', height: '210px', objectFit: 'cover' }} />
                 </A>
               )}
-              <div style={{ padding: '26px', display: 'flex', flexDirection: 'column', flex: '1' }}>
+              <div style={{ paddingTop: '26px', display: 'flex', flexDirection: 'column', flex: '1' }}>
                 <p style={{ margin: '0 0 10px', fontSize: '12px', fontWeight: '700', letterSpacing: '.12em', textTransform: 'uppercase', color: G }}>
                   {[p.category, p.date].filter(Boolean).join(' · ')}
                 </p>
