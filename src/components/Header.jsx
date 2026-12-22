@@ -1,5 +1,4 @@
-
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { getHeaderData } from "../services/api";
 import "./Header.css";
@@ -10,6 +9,7 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const progressRef = useRef(null);
 
   // Fetch Header API
   useEffect(() => {
@@ -23,20 +23,32 @@ const Header = () => {
         setLoading(false);
       }
     };
-
     fetchHeader();
   }, []);
 
-  // Sticky header on scroll
+  // Sticky header and green scroll progress line
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       setScrolled(window.scrollY > 20);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${amount})`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
 
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [headerData]);
 
   if (loading || !headerData) return null;
 
@@ -71,10 +83,7 @@ const Header = () => {
 
   // Exclude menu items used as separate CTA buttons
   const navigationItems = menu.filter(
-    (item) =>
-      !item.classes?.some((className) =>
-        className.toLowerCase().includes("constraint-button")
-      )
+    (item) => !item.classes?.some((name) => name.toLowerCase().includes("constraint-button"))
   );
 
   const desktopCta = ctas.find((item) => item.show_desktop !== false);
@@ -83,70 +92,37 @@ const Header = () => {
   // Convert menu URL to React Router path
   const getPath = (item) => {
     const url = item.path || item.url || "/";
-
-    if (item.external || /^https?:\/\//i.test(url)) {
-      return url;
-    }
-
+    if (item.external || /^https?:\/\//i.test(url)) return url;
     return url.startsWith("/") ? url : `/${url}`;
   };
 
-  const isExternal = (item) => {
-    return (
-      item.external ||
-      /^https?:\/\//i.test(item.url || "") ||
-      item.target === "_blank"
-    );
-  };
+  const isExternal = (item) =>
+    item.external || /^https?:\/\//i.test(item.url || "") || item.target === "_blank";
 
   // Recursive menu rendering
-  const renderMenu = (items, nested = false) =>
+  const renderMenu = (items) =>
     items.map((item) => {
-      const hasChildren =
-        Array.isArray(item.children) && item.children.length > 0;
-
+      const hasChildren = Array.isArray(item.children) && item.children.length > 0;
       const external = isExternal(item);
       const path = getPath(item);
 
       return (
-        <div
-          className={`nav-item ${hasChildren ? "nav-dropdown" : ""}`}
-          key={item.id}
-        >
+        <div className={`nav-item ${hasChildren ? "nav-dropdown" : ""}`} key={item.id}>
           {hasChildren ? (
             <>
               <button
                 type="button"
                 className="nav-link nav-dropdown-btn"
                 aria-expanded={activeDropdown === item.id}
-                onClick={() =>
-                  setActiveDropdown(
-                    activeDropdown === item.id ? null : item.id
-                  )
-                }
+                onClick={() => setActiveDropdown(activeDropdown === item.id ? null : item.id)}
               >
                 {item.title}
-
-                <svg
-                  width="10"
-                  height="10"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                >
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                   <path d="M5 9l7 7 7-7" />
                 </svg>
               </button>
-
-              <div
-                className={`nav-dropdown-menu ${
-                  activeDropdown === item.id ? "dropdown-open" : ""
-                }`}
-              >
-                <div className="nav-dropdown-list">
-                  {renderMenu(item.children, true)}
-                </div>
+              <div className={`nav-dropdown-menu ${activeDropdown === item.id ? "dropdown-open" : ""}`}>
+                <div className="nav-dropdown-list">{renderMenu(item.children)}</div>
               </div>
             </>
           ) : external ? (
@@ -160,9 +136,7 @@ const Header = () => {
               {item.title}
             </a>
           ) : path === "#" ? (
-            <span className="nav-link nav-static">
-              {item.title}
-            </span>
+            <span className="nav-link nav-static">{item.title}</span>
           ) : (
             <Link
               className="nav-link"
@@ -189,16 +163,8 @@ const Header = () => {
     const content = (
       <>
         {cta.label}
-
         {cta.arrow && (
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-          >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         )}
@@ -206,12 +172,7 @@ const Header = () => {
     );
 
     return external ? (
-      <a
-        className={`header-cta ${className}`}
-        href={url}
-        target={cta.target || "_blank"}
-        rel="noopener noreferrer"
-      >
+      <a className={`header-cta ${className}`} href={url} target={cta.target || "_blank"} rel="noopener noreferrer">
         {content}
       </a>
     ) : (
@@ -226,32 +187,20 @@ const Header = () => {
   };
 
   return (
-    <header
-      className={`ex-header ${scrolled ? "is-scrolled" : ""}`}
-      style={headerStyles}
-    >
-      <nav className="ex-nav" aria-label="Main Navigation">
+    <header className={`ex-header ${scrolled ? "is-scrolled" : ""}`} style={headerStyles}>
+      <div ref={progressRef} className="ex-header__progress" aria-hidden="true" />
 
+      <nav className="ex-nav" aria-label="Main Navigation">
         {/* Logo */}
-        <Link
-          to={logo?.link?.path || "/"}
-          className="ex-logo"
-          aria-label={`${site?.name || "Home"} home`}
-        >
-          <img
-            src={logo?.url}
-            alt={logo?.alt || site?.name || "Logo"}
-          />
+        <Link to={logo?.link?.path || "/"} className="ex-logo" aria-label={`${site?.name || "Home"} home`}>
+          <img src={logo?.url} alt={logo?.alt || site?.name || "Logo"} />
         </Link>
 
         {/* Desktop Menu */}
-        <div className="desktop-navigation">
-          {renderMenu(navigationItems)}
-        </div>
+        <div className="desktop-navigation">{renderMenu(navigationItems)}</div>
 
         {/* Header Actions */}
         <div className="header-actions">
-
           {renderCTA(desktopCta, "desktop-cta")}
 
           {/* Mobile Toggle */}
@@ -265,29 +214,17 @@ const Header = () => {
               setActiveDropdown(null);
             }}
           >
-            {mobileOpen ? (
-              <svg width="20" height="20" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              </svg>
-            )}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d={mobileOpen ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} />
+            </svg>
           </button>
         </div>
 
         {/* Mobile Navigation */}
         <div className={`mobile-navigation ${mobileOpen ? "open" : ""}`}>
-          <div className="mobile-navigation-links">
-            {renderMenu(navigationItems)}
-          </div>
-
+          <div className="mobile-navigation-links">{renderMenu(navigationItems)}</div>
           {renderCTA(mobileCta, "mobile-cta")}
         </div>
-
       </nav>
     </header>
   );
