@@ -1,6 +1,9 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { HOME_API, WP_BASE_URL } from '../services/api';
 import './Homepage.css';
+import useScrollFx from './useScrollFx';
+import { motion, useScroll, useTransform } from 'framer-motion';
+
 import TechPartners from '../components/TechPartners';
 import { HeroNetwork, HeroFilm, HeroWord, useSiteMotion } from './HomepageMotion';
 import ServicesSection from '../components/ServicesSection';
@@ -441,30 +444,76 @@ function System({ d }) {
   );
 }
 
+function WorkCard({ w, i, total, progress, pin }) {
+  const step = 1 / Math.max(1, total - 1);
+  const start = Math.max(0, i - 1) * step;
+  const range = [start, start + step * 0.85];
+  /* Card 2 and 4 come from the right, card 3 comes from below */
+  const fromRight = i % 2 === 1;
+  const x = useTransform(progress, range, [fromRight ? '60vw' : '0vw', '0vw']);
+  const y = useTransform(progress, range, [fromRight ? '0vh' : '70vh', '0vh']);
+  const opacity = useTransform(progress, range, [0, 1]);
+  return (
+    <motion.div style={{ display: 'grid', ...(pin && i > 0 ? { x, y, opacity } : { x: 0, y: 0, opacity: 1 }) }}>
+      <article className="row" style={{ background: '#FFFFFF', border: '1px solid #E1E7D8', borderRadius: '4px', padding: '32px' }}>
+        {w.image_url && <img src={w.image_url} alt="" style={{ display: 'block', width: '100%', maxHeight: '240px', objectFit: 'cover', marginBottom: '20px' }} />}
+        <h3 className="rt" style={{ margin: '0', fontSize: '26px', color: '#1C1C1C', transition: 'color .3s ease' }}>{w.name}</h3>
+        <p style={{ margin: '12px 0 0', fontSize: '13px', color: G }}>{w.category}</p>
+        <p style={{ margin: '22px 0 0', fontSize: '16px', lineHeight: '1.65', color: '#4B524A' }}>{w.text}</p>
+        <Extras o={w} known={['name', 'category', 'text', 'image_url']} />
+      </article>
+    </motion.div>
+  );
+}
+
 function Work({ d }) {
+  const items = list(d.items);
+  const trackRef = useRef(null);
+  const boxRef = useRef(null);
+  const [view, setView] = useState({ pin: false, extra: 0 });
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
+
+  /* Pin on desktop only, and measure how much content is below the screen */
+  useEffect(() => {
+    const box = boxRef.current;
+    const fit = () => {
+      const pin = window.innerWidth >= 900 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const extra = pin ? Math.max(0, box.offsetHeight - window.innerHeight) : 0;
+      setView({ pin, extra });
+    };
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    window.addEventListener('resize', fit);
+    return () => { ro.disconnect(); window.removeEventListener('resize', fit); };
+  }, []);
+
+  const { pin, extra } = view;
+  /* Move up smoothly when the second row arrives, so cards keep their full size */
+  const step = 1 / Math.max(1, items.length - 1);
+  const shift = useTransform(scrollYProgress, [step, step * 1.85], [0, -extra]);
   return (
     <section id="work" style={{ background: '#F7F6F1' }}>
       <Anchor id={d.anchor} orig="work" />
-      <div style={wrap()}>
-        <div className="rv" style={{ maxWidth: '760px', marginBottom: '48px' }}>
-          <Eyebrow>{d.eyebrow}</Eyebrow>
-          <h2 style={H2_PLAIN}>{d.title}</h2>
-          {d.text && <p style={LEAD}>{d.text}</p>}
+      <div ref={trackRef} style={{ height: pin ? `${100 + Math.max(0, items.length - 1) * 70}vh` : 'auto' }}>
+        <div style={pin ? { position: 'sticky', top: 0, height: '100vh', overflow: 'hidden', display: 'flex', alignItems: extra ? 'flex-start' : 'center', justifyContent: 'center' } : { overflow: 'hidden' }}>
+          <motion.div ref={boxRef} style={{ ...wrap('var(--section-space) clamp(20px, 4vw, 48px)'), width: '100%', boxSizing: 'border-box', flexShrink: 0, y: pin ? shift : 0 }}>
+            <div style={{ maxWidth: '760px', marginBottom: '28px' }}>
+              <Eyebrow>{d.eyebrow}</Eyebrow>
+              <h2 style={H2_PLAIN}>{d.title}</h2>
+              {d.text && <p style={LEAD}>{d.text}</p>}
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))', gap: '24px' }}>
+              {items.map((w, i) => <WorkCard key={i} w={w} i={i} total={items.length} progress={scrollYProgress} pin={pin} />)}
+            </div>
+          </motion.div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))', gap: '24px' }}>
-          {list(d.items).map((w, i) => (
-            <article key={i} className="row rv" style={{ background: '#FFFFFF', border: '1px solid #E1E7D8', borderRadius: '4px', padding: '32px' }}>
-              {w.image_url && <img src={w.image_url} alt="" loading="lazy" style={{ display: 'block', width: '100%', maxHeight: '240px', objectFit: 'cover', marginBottom: '20px' }} />}
-              <h3 className="rt" style={{ margin: '0', fontSize: '26px', color: '#1C1C1C', transition: 'color .3s ease' }}>{w.name}</h3>
-              <p style={{ margin: '12px 0 0', fontSize: '13px', color: G }}>{w.category}</p>
-              <p style={{ margin: '22px 0 0', fontSize: '16px', lineHeight: '1.65', color: '#4B524A' }}>{w.text}</p>
-              <Extras o={w} known={['name', 'category', 'text', 'image_url']} />
-            </article>
-          ))}
-        </div>
-        {d.also_built && <p className="rv" style={{ margin: '28px 0 0', fontSize: '14px', color: '#4B524A' }}>{d.also_built}</p>}
-        {d.link_label && <p className="rv" style={{ margin: '16px 0 0', fontSize: '15px' }}><A className="navl" href={d.link_url} style={{ color: G, fontWeight: '700' }}>{d.link_label}</A></p>}
       </div>
+      {(d.also_built || d.link_label) && (
+        <div style={wrap('24px clamp(20px, 4vw, 48px) 72px')}>
+          {d.also_built && <p style={{ margin: 0, fontSize: '14px', color: '#4B524A' }}>{d.also_built}</p>}
+          {d.link_label && <p style={{ margin: '16px 0 0', fontSize: '15px' }}><A className="navl" href={d.link_url} style={{ color: G, fontWeight: '700' }}>{d.link_label}</A></p>}
+        </div>
+      )}
     </section>
   );
 }
@@ -1071,7 +1120,8 @@ const BLOG_SECTION_KEYS = new Set(['blog', 'blogs', 'articles', 'latest_articles
 export default function Home() {
   const { data, error } = useHomeData();
   const { posts: blogPosts, error: blogError } = useLatestBlogPosts();
-  useSiteMotion(data); // scroll reveals, heading word-reveal, progress bar, pointer glow/tilt
+  useSiteMotion(data);
+  useScrollFx(data, blogPosts);
 
   useEffect(() => {
     if (!data || !data.seo) return;
@@ -1097,7 +1147,6 @@ export default function Home() {
   }
   if (!data) return <main className="ex" aria-busy="true" style={{ minHeight: '100vh' }} />;
 
-  /* sections_order decides which sections render and in what order. Sections not listed are hidden. */
   const keys = Array.isArray(data.sections_order) ? data.sections_order : Object.keys(data).filter((k) => !RESERVED.includes(k));
   const uniqueKeys = [...new Set(keys)];
   const configuredBlogKey = uniqueKeys.find((key) => BLOG_SECTION_KEYS.has(key.toLowerCase()));
@@ -1145,15 +1194,15 @@ export default function Home() {
           ? (data.testimonials || {})
           : key === 'build_cta'
             ? (data.build_cta || {})
-          : data[key];
+            : data[key];
     if (!d || typeof d !== 'object') return null;
     if (key === 'services') return null;
-    if (key === 'built_with') return shown.has('hero') && data.hero ? null : <div key={key}><BuiltWith d={d} /></div>; // rendered inside the hero
+    if (key === 'built_with') return shown.has('hero') && data.hero ? null : <div key={key}><BuiltWith d={d} /></div>;
     if (key === 'hero') return <Hero key={key} d={d} built={shown.has('built_with') ? data.built_with : null} />;
     if (key === 'problems') return <Problems key={key} d={d} />;
     const C = REGISTRY[key] || Generic;
     return <C key={key} d={d} />;
-  }).filter(Boolean); // keep only sections that actually render
+  }).filter(Boolean);
   nodes.splice(TECH_PARTNERS_ABOVE_SECTION - 1, 0, <TechPartners key="tech_partners" />);
   return (
     <div className="ex" data-document-role="page" style={{ fontFamily: "'Open Sans', system-ui, sans-serif", color: '#1C1C1C', background: '#FFFFFF', width: '100%', overflowX: 'clip' }}>

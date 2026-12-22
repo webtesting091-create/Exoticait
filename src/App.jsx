@@ -10,6 +10,7 @@ import ServiceDetailPage from "./pages/ServiceDetailPage";
 import IndustryPage from "./pages/IndustryPage";
 import AboutPage from "./pages/AboutPage";
 import Contact from "./pages/Contact";
+import SectionScrollEffects from "./components/SectionScrollEffects";
 import "./App.css";
 import Blog from "./pages/Blog";
 
@@ -65,6 +66,7 @@ function AppContent() {
   return (
     <>
       <ScrollToTop />
+      <SectionScrollEffects />
       <Header />
 
       <Routes>

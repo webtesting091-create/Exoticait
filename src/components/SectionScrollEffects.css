@@ -1,0 +1,77 @@
+.section-scroll-container {
+  perspective: 1100px;
+}
+
+.section-scroll-target {
+  --section-enter-x: 0px;
+  --section-enter-y: 42px;
+  --section-enter-rotation: 0deg;
+  translate:
+    calc(var(--section-enter-x) + var(--section-parallax-x, 0px))
+    calc(var(--section-enter-y) + var(--section-parallax-y, 0px));
+  rotate: var(--section-enter-rotation);
+  transform-style: preserve-3d;
+  transition:
+    opacity 760ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 820ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    rotate 820ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--section-scroll-delay, 0ms);
+}
+
+.section-scroll-target[data-section-scroll-direction='left'] {
+  --section-enter-x: -58px;
+  --section-enter-y: 0px;
+  --section-enter-rotation: y -5deg;
+}
+
+.section-scroll-target[data-section-scroll-direction='right'] {
+  --section-enter-x: 58px;
+  --section-enter-y: 0px;
+  --section-enter-rotation: y 5deg;
+}
+
+.section-scroll-target[data-section-scroll-direction='top'] {
+  --section-enter-x: 0px;
+  --section-enter-y: -46px;
+  --section-enter-rotation: x 4deg;
+}
+
+.section-scroll-target[data-section-scroll-direction='bottom'] {
+  --section-enter-x: 0px;
+  --section-enter-y: 46px;
+  --section-enter-rotation: x -4deg;
+}
+
+.section-scroll-target[data-section-scroll-fade='true'] {
+  opacity: 0;
+}
+
+.section-scroll-target.section-scroll-visible {
+  --section-enter-x: 0px;
+  --section-enter-y: 0px;
+  --section-enter-rotation: 0deg;
+}
+
+.section-scroll-target[data-section-scroll-fade='true'].section-scroll-visible {
+  opacity: 1;
+}
+
+.section-scroll-target.section-scroll-settled {
+  transition:
+    opacity 180ms ease-out,
+    translate 120ms linear,
+    rotate 120ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-scroll-container {
+    perspective: none;
+  }
+
+  .section-scroll-target {
+    opacity: 1 !important;
+    translate: none !important;
+    rotate: none !important;
+    transition: none !important;
+  }
+}
