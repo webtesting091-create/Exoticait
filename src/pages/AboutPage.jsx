@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { auditHref } from "../components/exotica/industries";
 import { WP_BASE_URL } from "../services/api";
 import { useSiteMotion } from "./useSiteMotion";
@@ -21,7 +22,7 @@ function IndustryCta() {
       <h2 className="ind-cta-title">Find out what AI and automation can do for you.</h2>
       <p className="ind-cta-text">A short call. We show you what to automate first.</p>
       <div className="ind-cta-actions">
-        <a className="btn btnp ind-btn" href={auditHref}>Book a Free AI Audit</a>
+        <Link className="btn btnp ind-btn" to={auditHref}>Book a Free AI Audit</Link>
         <a className="btn btng ind-ghost" href="tel:+14316003626">+1 (431) 600-3626</a>
       </div>
       <p className="ind-cta-mail">info@exoticaitsolutions.com</p>

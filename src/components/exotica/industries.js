@@ -1,4 +1,4 @@
-export const auditHref = "#contact";
+export const auditHref = "/contact";
 
 export const industries = [
   {

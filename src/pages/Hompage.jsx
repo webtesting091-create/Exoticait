@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { HOME_API, WP_BASE_URL } from '../services/api';
 import './Homepage.css';
 import useScrollFx from './useScrollFx';
@@ -22,8 +23,10 @@ export const API_URL =
 /* Set window.EXOTICA_FILM to override the local transparent hero film. */
 const DEFAULT_FILM = (typeof window !== 'undefined' && window.EXOTICA_FILM) || '/exotica-hero-film.mp4';
 
-/* If you use a router, swap <a> for <Link to=...> here */
-const A = ({ href, children, ...p }) => <a href={href || '#'} {...p}>{children}</a>;
+const A = ({ href, children, ...p }) =>
+  href?.startsWith('/') && !href.startsWith('//') && !href.includes('#')
+    ? <Link to={href} {...p}>{children}</Link>
+    : <a href={href || '#'} {...p}>{children}</a>;
 
 /* ---------- helpers ---------- */
 const str = (v) => (typeof v === 'string' ? v : v == null ? '' : String(v));
