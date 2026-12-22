@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import Homepage from "./pages/Hompage";
 import Footer from "./components/Footer";
 import ServicesPage from "./pages/ServicesPage";
+import CaseStudies from "./pages/CaseStudies";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 import IndustryPage from "./pages/IndustryPage";
 import AboutPage from "./pages/AboutPage";
@@ -68,6 +69,8 @@ function AppContent() {
         <Route path="/" element={<Homepage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/services" element={<ServicesRoute />} />
+        <Route path="/case-studies" element={<CaseStudies/>} />
+
         <Route path="/services/:slug" element={<ServiceDetailRoute />} />
         {INDUSTRY_SLUGS.map((slug) => (
           <Route key={slug} path={`/${slug}`} element={<IndustryPage key={slug} slug={slug} />} />
