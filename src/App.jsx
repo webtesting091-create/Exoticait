@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation, useParams } from "react-router-dom";
 
 import Header from "./components/Header";
@@ -69,7 +69,7 @@ function AppContent() {
         <Route path="/" element={<Homepage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/services" element={<ServicesRoute />} />
-        <Route path="/case-studies" element={<CaseStudies/>} />
+        <Route path="/case-studies/*" element={<CaseStudies />} />
 
         <Route path="/services/:slug" element={<ServiceDetailRoute />} />
         {INDUSTRY_SLUGS.map((slug) => (

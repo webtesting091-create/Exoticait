@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { auditHref } from "../components/exotica/industries";
+import { WP_BASE_URL } from "../services/api";
 import { useSiteMotion } from "./useSiteMotion";
 import "./AboutPage.css";
 
-const API = "https://ai.exoticaitsolutions.com/wp-json/exotica/v1/about";
+const API = `${WP_BASE_URL}/exotica/v1/about`;
 
 function Motion() {
   useSiteMotion();

@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Routes, Route, useParams, useSearchParams } from 'react-router-dom';
+import { WP_BASE_URL } from '../services/api';
 import './CaseStudies.css';
 
-const BASE = `${import.meta.env.VITE_WP_URL}/?rest_route=/exo/v1`;
+const BASE = `${WP_BASE_URL}/exo/v1`;
 
 function useApi(path) {
   const [state, setState] = useState({ path });
   useEffect(() => {
     const ctrl = new AbortController();
-    setState({ path });
     fetch(BASE + path, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((data) => setState({ path, data }))
