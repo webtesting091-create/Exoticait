@@ -9,7 +9,9 @@ import CaseStudies from "./pages/CaseStudies";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 import IndustryPage from "./pages/IndustryPage";
 import AboutPage from "./pages/AboutPage";
+import Contact from "./pages/Contact";
 import "./App.css";
+import Blog from "./pages/Blog";
 
 /** Scrolls to the top on every page change (but leaves #hash links alone). */
 function ScrollToTop() {
@@ -68,8 +70,10 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/services" element={<ServicesRoute />} />
         <Route path="/case-studies/*" element={<CaseStudies />} />
+        <Route path="/blog/*" element={<Blog />} />
 
         <Route path="/services/:slug" element={<ServiceDetailRoute />} />
         {INDUSTRY_SLUGS.map((slug) => (
