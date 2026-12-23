@@ -60,3 +60,7 @@
 .xcs-detail__list{max-width:960px}
 .xcs-detail__text{margin:0;max-width:860px;font-size:18px;line-height:1.65;color:#4b524a}
 
+/* Framer Motion: stops side-sliding elements causing a horizontal scrollbar */
+/* Framer Motion effects */
+.xcs-motion-clip{overflow-x:clip;}
+.xcs-motion-word{display:inline-block;transform-origin:bottom;}
